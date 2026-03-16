@@ -1,0 +1,3281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0A6E5C">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Tiba360 — Your Health Companion</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==================== SPLASH SCREEN ==================== -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <div class="pulse-ring"></div>
+                <span class="material-icons-round splash-icon">favorite</span>
+            </div>
+            <h1 class="splash-title">Tiba<span>360</span></h1>
+            <p class="splash-tagline">Your Complete Health Companion</p>
+            <div class="splash-loader">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ONBOARDING ==================== -->
+    <div id="onboardingScreen" class="screen onboarding-screen hidden">
+        <div class="onboarding-slides">
+            <!-- Slide 1 -->
+            <div class="onboarding-slide active" data-slide="0">
+                <div class="onboarding-illustration">
+                    <div class="ob-icon-circle bg-teal">
+                        <span class="material-icons-round">monitor_heart</span>
+                    </div>
+                </div>
+                <h2>Track Your Health</h2>
+                <p>Monitor vitals, symptoms, mood, sleep, and nutrition — all in one place.</p>
+            </div>
+            <!-- Slide 2 -->
+            <div class="onboarding-slide" data-slide="1">
+                <div class="onboarding-illustration">
+                    <div class="ob-icon-circle bg-coral">
+                        <span class="material-icons-round">restaurant</span>
+                    </div>
+                </div>
+                <h2>Smart Recommendations</h2>
+                <p>Get personalized food & exercise plans tailored to your health conditions.</p>
+            </div>
+            <!-- Slide 3 -->
+            <div class="onboarding-slide" data-slide="2">
+                <div class="onboarding-illustration">
+                    <div class="ob-icon-circle bg-purple">
+                        <span class="material-icons-round">insights</span>
+                    </div>
+                </div>
+                <h2>AI Health Insights</h2>
+                <p>Understand your body better with intelligent analysis and wellness scores.</p>
+            </div>
+        </div>
+        <div class="onboarding-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+        <div class="onboarding-actions">
+            <button class="btn-skip" onclick="skipOnboarding()">Skip</button>
+            <button class="btn-next" onclick="nextSlide()">Next</button>
+        </div>
+    </div>
+
+    <!-- ==================== ROLE SELECTION (SIGNUP) ==================== -->
+    <div id="roleSelectionScreen" class="screen role-selection-screen hidden">
+        <div class="role-header">
+            <div class="role-logo">
+                <span class="material-icons-round" style="font-size:40px;color:var(--primary)">favorite</span>
+            </div>
+            <h2>Welcome to Tiba<span style="color:var(--primary)">360</span></h2>
+            <p>Choose your role to create an account</p>
+        </div>
+        <div class="role-cards">
+            <button class="role-card" onclick="selectRole('patient')">
+                <div class="role-icon bg-teal">
+                    <span class="material-icons-round">person</span>
+                </div>
+                <div class="role-info">
+                    <h3>Patient</h3>
+                    <p>Track your health, symptoms, medications, and get personalized wellness recommendations.</p>
+                </div>
+                <span class="material-icons-round role-arrow">chevron_right</span>
+            </button>
+            <button class="role-card" onclick="selectRole('doctor')">
+                <div class="role-icon bg-coral">
+                    <span class="material-icons-round">medical_services</span>
+                </div>
+                <div class="role-info">
+                    <h3>Doctor / Healthcare Provider</h3>
+                    <p>Monitor patients, review health records, and provide medical guidance remotely.</p>
+                </div>
+                <span class="material-icons-round role-arrow">chevron_right</span>
+            </button>
+            <button class="role-card" onclick="selectRole('caregiver')">
+                <div class="role-icon bg-purple">
+                    <span class="material-icons-round">volunteer_activism</span>
+                </div>
+                <div class="role-info">
+                    <h3>Caregiver</h3>
+                    <p>Help manage a loved one's health, track their vitals, medications, and appointments.</p>
+                </div>
+                <span class="material-icons-round role-arrow">chevron_right</span>
+            </button>
+        </div>
+        <p class="role-footer-note" style="margin-top:12px">Already have an account? <a href="#"
+                onclick="goToLoginRoleSelect()" style="color:var(--primary);font-weight:700;text-decoration:none">Log
+                In</a></p>
+    </div>
+
+    <!-- ==================== LOGIN ROLE SELECTION ==================== -->
+    <div id="loginRoleScreen" class="screen role-selection-screen hidden">
+        <div class="role-header">
+            <div class="role-logo">
+                <span class="material-icons-round" style="font-size:40px;color:var(--primary)">favorite</span>
+            </div>
+            <h2>Welcome Back!</h2>
+            <p>Select your role to log in</p>
+        </div>
+        <div class="role-cards">
+            <button class="role-card" onclick="selectLoginRole('patient')">
+                <div class="role-icon bg-teal">
+                    <span class="material-icons-round">person</span>
+                </div>
+                <div class="role-info">
+                    <h3>Patient</h3>
+                    <p>Access your health dashboard, vitals, and wellness data.</p>
+                </div>
+                <span class="material-icons-round role-arrow">chevron_right</span>
+            </button>
+            <button class="role-card" onclick="selectLoginRole('doctor')">
+                <div class="role-icon bg-coral">
+                    <span class="material-icons-round">medical_services</span>
+                </div>
+                <div class="role-info">
+                    <h3>Doctor</h3>
+                    <p>View patients, appointments, and medical records.</p>
+                </div>
+                <span class="material-icons-round role-arrow">chevron_right</span>
+            </button>
+            <button class="role-card" onclick="selectLoginRole('caregiver')">
+                <div class="role-icon bg-purple">
+                    <span class="material-icons-round">volunteer_activism</span>
+                </div>
+                <div class="role-info">
+                    <h3>Caregiver</h3>
+                    <p>Monitor your loved one's care, tasks, and medications.</p>
+                </div>
+                <span class="material-icons-round role-arrow">chevron_right</span>
+            </button>
+        </div>
+        <p class="role-footer-note" style="margin-top:12px">Don't have an account? <a href="#"
+                onclick="goToSignupRoleSelect()" style="color:var(--primary);font-weight:700;text-decoration:none">Sign
+                Up</a></p>
+    </div>
+
+    <!-- ==================== LOGIN SCREEN (PATIENT) ==================== -->
+    <div id="loginPatientScreen" class="screen login-screen hidden">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-icon bg-teal">
+                    <span class="material-icons-round">person</span>
+                </div>
+                <h2>Patient Login</h2>
+                <p>Welcome back to your health dashboard</p>
+            </div>
+            <form class="login-form" onsubmit="loginUser(event, 'patient')">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round">person</span>
+                        <input type="text" id="loginPatientName" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round">lock</span>
+                        <input type="password" id="loginPatientPass" placeholder="Enter your password" required>
+                        <button type="button" class="btn-icon" onclick="togglePasswordVisibility(this)"
+                            style="padding:0"><span class="material-icons-round"
+                                style="font-size:20px;color:var(--text-light)">visibility_off</span></button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Log In</button>
+            </form>
+            <p class="login-footer">Don't have an account? <a href="#" onclick="goToSignupRoleSelect()"
+                    style="color:var(--primary);font-weight:700;text-decoration:none">Sign Up</a></p>
+            <button class="login-back-link" onclick="showScreen('loginRoleScreen')"><span class="material-icons-round"
+                    style="font-size:18px">arrow_back</span> Choose a different role</button>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIN SCREEN (DOCTOR) ==================== -->
+    <div id="loginDoctorScreen" class="screen login-screen hidden">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-icon bg-coral">
+                    <span class="material-icons-round">medical_services</span>
+                </div>
+                <h2>Doctor Login</h2>
+                <p>Access your patient management dashboard</p>
+            </div>
+            <form class="login-form" onsubmit="loginUser(event, 'doctor')">
+                <div class="form-group">
+                    <label>License Number</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round">verified</span>
+                        <input type="text" id="loginDocLicense" placeholder="Your medical license no." required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round">lock</span>
+                        <input type="password" id="loginDocPass" placeholder="Enter your password" required>
+                        <button type="button" class="btn-icon" onclick="togglePasswordVisibility(this)"
+                            style="padding:0"><span class="material-icons-round"
+                                style="font-size:20px;color:var(--text-light)">visibility_off</span></button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Log In</button>
+            </form>
+            <p class="login-footer">Don't have an account? <a href="#" onclick="goToSignupRoleSelect()"
+                    style="color:var(--primary);font-weight:700;text-decoration:none">Sign Up</a></p>
+            <button class="login-back-link" onclick="showScreen('loginRoleScreen')"><span class="material-icons-round"
+                    style="font-size:18px">arrow_back</span> Choose a different role</button>
+        </div>
+    </div>
+
+    <!-- ==================== LOGIN SCREEN (CAREGIVER) ==================== -->
+    <div id="loginCaregiverScreen" class="screen login-screen hidden">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-icon" style="background:linear-gradient(135deg,#9C27B0,#7B1FA2)">
+                    <span class="material-icons-round">volunteer_activism</span>
+                </div>
+                <h2>Caregiver Login</h2>
+                <p>Continue caring for your loved one</p>
+            </div>
+            <form class="login-form" onsubmit="loginUser(event, 'caregiver')">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round">person</span>
+                        <input type="text" id="loginCgName" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <span class="material-icons-round">lock</span>
+                        <input type="password" id="loginCgPass" placeholder="Enter your password" required>
+                        <button type="button" class="btn-icon" onclick="togglePasswordVisibility(this)"
+                            style="padding:0"><span class="material-icons-round"
+                                style="font-size:20px;color:var(--text-light)">visibility_off</span></button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Log In</button>
+            </form>
+            <p class="login-footer">Don't have an account? <a href="#" onclick="goToSignupRoleSelect()"
+                    style="color:var(--primary);font-weight:700;text-decoration:none">Sign Up</a></p>
+            <button class="login-back-link" onclick="showScreen('loginRoleScreen')"><span class="material-icons-round"
+                    style="font-size:18px">arrow_back</span> Choose a different role</button>
+        </div>
+    </div>
+
+    <!-- ==================== PROFILE SETUP (PATIENT) ==================== -->
+    <div id="profileSetupScreen" class="screen profile-setup-screen hidden">
+        <button class="setup-back-btn" onclick="showScreen('roleSelectionScreen')">
+            <span class="material-icons-round">arrow_back</span> Back
+        </button>
+        <div class="setup-header">
+            <h2>Let's Get To Know You</h2>
+            <p>This helps us personalize your experience</p>
+        </div>
+        <form id="profileForm" class="setup-form" onsubmit="saveProfile(event)">
+            <div class="form-group">
+                <label>Full Name</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">person</span>
+                    <input type="text" id="userName" placeholder="Enter your name" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Age</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">cake</span>
+                    <input type="number" id="userAge" placeholder="Your age" min="1" max="120" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="gender-options">
+                    <label class="gender-option">
+                        <input type="radio" name="gender" value="male">
+                        <div class="gender-card">
+                            <span class="material-icons-round">male</span>
+                            <span>Male</span>
+                        </div>
+                    </label>
+                    <label class="gender-option">
+                        <input type="radio" name="gender" value="female" checked>
+                        <div class="gender-card">
+                            <span class="material-icons-round">female</span>
+                            <span>Female</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Height (cm)</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">height</span>
+                    <input type="number" id="userHeight" placeholder="e.g. 170" min="50" max="300">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Weight (kg)</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">monitor_weight</span>
+                    <input type="number" id="userWeight" placeholder="e.g. 65" min="10" max="500">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Any Existing Conditions?</label>
+                <div class="condition-chips" id="conditionChips">
+                    <label class="chip"><input type="checkbox" value="diabetes"><span>Diabetes</span></label>
+                    <label class="chip"><input type="checkbox" value="hypertension"><span>Hypertension</span></label>
+                    <label class="chip"><input type="checkbox" value="asthma"><span>Asthma</span></label>
+                    <label class="chip"><input type="checkbox" value="heart_disease"><span>Heart Disease</span></label>
+                    <label class="chip"><input type="checkbox" value="obesity"><span>Obesity</span></label>
+                    <label class="chip"><input type="checkbox" value="anemia"><span>Anemia</span></label>
+                    <label class="chip"><input type="checkbox" value="arthritis"><span>Arthritis</span></label>
+                    <label class="chip"><input type="checkbox" value="anxiety"><span>Anxiety/Depression</span></label>
+                    <label class="chip"><input type="checkbox" value="none"><span>None</span></label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Emergency Contact</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">emergency</span>
+                    <input type="tel" id="emergencyContact" placeholder="Emergency phone number">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Create Password</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">lock</span>
+                    <input type="password" id="signupPatientPass" placeholder="Create a password" required
+                        minlength="6">
+                    <button type="button" class="btn-icon" onclick="togglePasswordVisibility(this)"
+                        style="padding:0"><span class="material-icons-round"
+                            style="font-size:20px;color:var(--text-light)">visibility_off</span></button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">lock</span>
+                    <input type="password" id="signupPatientPassConfirm" placeholder="Confirm your password" required
+                        minlength="6">
+                </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Get Started</button>
+        </form>
+    </div>
+
+    <!-- ==================== DOCTOR PROFILE SETUP ==================== -->
+    <div id="docProfileSetupScreen" class="screen profile-setup-screen hidden">
+        <button class="setup-back-btn" onclick="showScreen('roleSelectionScreen')">
+            <span class="material-icons-round">arrow_back</span> Back
+        </button>
+        <div class="setup-header">
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px">
+                <span class="material-icons-round" style="font-size:32px;color:#E74C3C">medical_services</span>
+            </div>
+            <h2>Doctor Registration</h2>
+            <p>Set up your professional profile</p>
+        </div>
+        <form id="docProfileForm" class="setup-form" onsubmit="saveDocProfile(event)">
+            <div class="form-group">
+                <label>Full Name</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">person</span>
+                    <input type="text" id="docSetupName" placeholder="Dr. Full Name" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="gender-options">
+                    <label class="gender-option">
+                        <input type="radio" name="docGender" value="male">
+                        <div class="gender-card"><span class="material-icons-round">male</span><span>Male</span></div>
+                    </label>
+                    <label class="gender-option">
+                        <input type="radio" name="docGender" value="female" checked>
+                        <div class="gender-card"><span class="material-icons-round">female</span><span>Female</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Medical Specialty</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">local_hospital</span>
+                    <select id="docSpecialty"
+                        style="flex:1;border:none;background:transparent;font-size:14px;color:var(--text);outline:none;font-family:'Inter',sans-serif">
+                        <option value="General Physician">General Physician</option>
+                        <option value="Cardiologist">Cardiologist</option>
+                        <option value="Endocrinologist">Endocrinologist</option>
+                        <option value="Neurologist">Neurologist</option>
+                        <option value="Pediatrician">Pediatrician</option>
+                        <option value="Pulmonologist">Pulmonologist</option>
+                        <option value="Dermatologist">Dermatologist</option>
+                        <option value="Oncologist">Oncologist</option>
+                        <option value="Psychiatrist">Psychiatrist</option>
+                        <option value="Surgeon">Surgeon</option>
+                        <option value="Gynecologist">Gynecologist</option>
+                        <option value="Orthopedic">Orthopedic</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Medical License Number</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">verified</span>
+                    <input type="text" id="docLicense" placeholder="e.g. KMP/12345" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Hospital / Clinic</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">business</span>
+                    <input type="text" id="docHospital" placeholder="e.g. Nairobi Hospital" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Years of Experience</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">work_history</span>
+                    <input type="number" id="docYears" placeholder="e.g. 8" min="0" max="60" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">phone</span>
+                    <input type="tel" id="docPhone" placeholder="+254 7XX XXX XXX" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">email</span>
+                    <input type="email" id="docEmail" placeholder="doctor@hospital.com" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Bio / About</label>
+                <div class="input-wrapper" style="align-items:flex-start;padding-top:12px">
+                    <span class="material-icons-round">description</span>
+                    <textarea id="docBio" placeholder="Brief professional bio..." rows="3"
+                        style="flex:1;border:none;background:transparent;font-size:14px;color:var(--text);outline:none;font-family:'Inter',sans-serif;resize:vertical"></textarea>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Create Password</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">lock</span>
+                    <input type="password" id="signupDocPass" placeholder="Create a password" required minlength="6">
+                    <button type="button" class="btn-icon" onclick="togglePasswordVisibility(this)"
+                        style="padding:0"><span class="material-icons-round"
+                            style="font-size:20px;color:var(--text-light)">visibility_off</span></button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">lock</span>
+                    <input type="password" id="signupDocPassConfirm" placeholder="Confirm your password" required
+                        minlength="6">
+                </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Complete Registration</button>
+        </form>
+    </div>
+
+    <!-- ==================== CAREGIVER PROFILE SETUP ==================== -->
+    <div id="cgProfileSetupScreen" class="screen profile-setup-screen hidden">
+        <button class="setup-back-btn" onclick="showScreen('roleSelectionScreen')">
+            <span class="material-icons-round">arrow_back</span> Back
+        </button>
+        <div class="setup-header">
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px">
+                <span class="material-icons-round" style="font-size:32px;color:#9C27B0">volunteer_activism</span>
+            </div>
+            <h2>Caregiver Registration</h2>
+            <p>Tell us about yourself and the person you care for</p>
+        </div>
+        <form id="cgProfileForm" class="setup-form" onsubmit="saveCgProfile(event)">
+            <div class="form-group">
+                <label>Your Full Name</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">person</span>
+                    <input type="text" id="cgSetupName" placeholder="Your full name" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Your Age</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">cake</span>
+                    <input type="number" id="cgSetupAge" placeholder="Your age" min="16" max="120" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <div class="gender-options">
+                    <label class="gender-option">
+                        <input type="radio" name="cgGender" value="male">
+                        <div class="gender-card"><span class="material-icons-round">male</span><span>Male</span></div>
+                    </label>
+                    <label class="gender-option">
+                        <input type="radio" name="cgGender" value="female" checked>
+                        <div class="gender-card"><span class="material-icons-round">female</span><span>Female</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">phone</span>
+                    <input type="tel" id="cgSetupPhone" placeholder="+254 7XX XXX XXX" required>
+                </div>
+            </div>
+            <div style="padding:14px 0 4px;border-top:1.5px solid var(--border);margin-top:8px">
+                <h3 style="font-size:15px;font-weight:800;color:var(--primary)">👤 Patient Information</h3>
+                <p style="font-size:12px;color:var(--text-secondary);margin-top:2px">Details about the person you are
+                    caring for</p>
+            </div>
+            <div class="form-group">
+                <label>Patient's Full Name</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">personal_injury</span>
+                    <input type="text" id="cgPatientSetupName" placeholder="Patient's full name" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Patient's Age</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">cake</span>
+                    <input type="number" id="cgPatientAge" placeholder="Patient's age" min="1" max="120" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Your Relationship to Patient</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">family_restroom</span>
+                    <select id="cgRelationship"
+                        style="flex:1;border:none;background:transparent;font-size:14px;color:var(--text);outline:none;font-family:'Inter',sans-serif">
+                        <option value="Spouse">Spouse / Partner</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Child">Son / Daughter</option>
+                        <option value="Sibling">Sibling</option>
+                        <option value="Grandchild">Grandchild</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Professional Caregiver">Professional Caregiver</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Patient's Condition(s)</label>
+                <div class="condition-chips" id="cgConditionChips">
+                    <label class="chip"><input type="checkbox" value="diabetes"><span>Diabetes</span></label>
+                    <label class="chip"><input type="checkbox" value="hypertension"><span>Hypertension</span></label>
+                    <label class="chip"><input type="checkbox" value="asthma"><span>Asthma</span></label>
+                    <label class="chip"><input type="checkbox" value="heart_disease"><span>Heart Disease</span></label>
+                    <label class="chip"><input type="checkbox" value="dementia"><span>Dementia</span></label>
+                    <label class="chip"><input type="checkbox" value="stroke"><span>Stroke Recovery</span></label>
+                    <label class="chip"><input type="checkbox" value="mobility"><span>Mobility Issues</span></label>
+                    <label class="chip"><input type="checkbox" value="cancer"><span>Cancer</span></label>
+                    <label class="chip"><input type="checkbox" value="other"><span>Other</span></label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Patient's Doctor Name</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">medical_services</span>
+                    <input type="text" id="cgDoctorName" placeholder="e.g. Dr. Wanjiku">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Emergency Contact</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">emergency</span>
+                    <input type="tel" id="cgEmergencyContact" placeholder="Emergency phone number">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Create Password</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">lock</span>
+                    <input type="password" id="signupCgPass" placeholder="Create a password" required minlength="6">
+                    <button type="button" class="btn-icon" onclick="togglePasswordVisibility(this)"
+                        style="padding:0"><span class="material-icons-round"
+                            style="font-size:20px;color:var(--text-light)">visibility_off</span></button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <div class="input-wrapper">
+                    <span class="material-icons-round">lock</span>
+                    <input type="password" id="signupCgPassConfirm" placeholder="Confirm your password" required
+                        minlength="6">
+                </div>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Complete Registration</button>
+        </form>
+    </div>
+
+    <!-- ==================== MAIN APP SHELL ==================== -->
+    <div id="appShell" class="app-shell hidden">
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-left">
+                <span id="statusTime"></span>
+            </div>
+            <div class="status-right">
+                <span class="material-icons-round" style="font-size:14px">signal_cellular_alt</span>
+                <span class="material-icons-round" style="font-size:14px">wifi</span>
+                <span class="material-icons-round" style="font-size:14px">battery_full</span>
+            </div>
+        </div>
+
+        <!-- ===== HOME SCREEN ===== -->
+        <div id="homeScreen" class="page active">
+            <div class="page-scroll">
+                <!-- Home Header -->
+                <div class="home-header">
+                    <div class="home-header-top">
+                        <div>
+                            <p class="greeting" id="greeting">Good Morning,</p>
+                            <h1 class="user-name" id="displayName">User</h1>
+                        </div>
+                        <div class="header-actions">
+                            <button class="icon-btn" onclick="navigateTo('notifications')">
+                                <span class="material-icons-round">notifications</span>
+                                <span class="notification-badge" id="notifBadge">3</span>
+                            </button>
+                            <div class="avatar" id="userAvatar" onclick="navigateTo('profile')">
+                                <span class="material-icons-round">person</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Score Card -->
+                    <div class="health-score-card">
+                        <div class="score-left">
+                            <div class="score-ring" id="scoreRing">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="52" class="score-bg" />
+                                    <circle cx="60" cy="60" r="52" class="score-fill" id="scoreFill" />
+                                </svg>
+                                <div class="score-value">
+                                    <span id="healthScore">85</span>
+                                    <small>/ 100</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="score-right">
+                            <h3>Health Score</h3>
+                            <p id="scoreMessage">You're doing great! Keep up the healthy habits.</p>
+                            <div class="score-breakdown">
+                                <div class="breakdown-item">
+                                    <span class="material-icons-round" style="color:#4CAF50">check_circle</span>
+                                    <span>Vitals Normal</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="material-icons-round" style="color:#FF9800">warning</span>
+                                    <span>Low Water Intake</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Alert & Glucose Gauge -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Health Status</h3>
+                        <span class="section-date" id="alertDate"></span>
+                    </div>
+
+                    <!-- Alert Banner -->
+                    <div class="health-alert-banner" id="healthAlertBanner">
+                        <div class="alert-icon-wrap">
+                            <span class="material-icons-round" id="alertIcon">info</span>
+                        </div>
+                        <div class="alert-content">
+                            <h4 id="alertTitle">Blood Glucose Normal</h4>
+                            <p id="alertMessage">Your latest reading is within the healthy range. Keep it up!</p>
+                        </div>
+                        <button class="alert-dismiss" onclick="dismissAlert()">
+                            <span class="material-icons-round">close</span>
+                        </button>
+                    </div>
+
+                    <!-- Glucose Gauge (Low / Normal / High arc) -->
+                    <div class="glucose-gauge-card">
+                        <div class="gauge-header">
+                            <span class="material-icons-round"
+                                style="color:var(--primary);font-size:20px">bloodtype</span>
+                            <span>Blood Glucose Level</span>
+                        </div>
+                        <div class="gauge-container">
+                            <svg class="gauge-svg" viewBox="0 0 260 150">
+                                <!-- Low zone (red-orange) -->
+                                <path d="M30 140 A100 100 0 0 1 90 48" fill="none" stroke="#FF6B6B" stroke-width="18"
+                                    stroke-linecap="round" />
+                                <!-- Normal zone (green) -->
+                                <path d="M95 45 A100 100 0 0 1 165 45" fill="none" stroke="#4CAF50" stroke-width="18"
+                                    stroke-linecap="round" />
+                                <!-- High zone (orange-red) -->
+                                <path d="M170 48 A100 100 0 0 1 230 140" fill="none" stroke="#FF9800" stroke-width="18"
+                                    stroke-linecap="round" />
+                                <!-- Needle -->
+                                <line id="gaugeNeedle" x1="130" y1="140" x2="130" y2="50" stroke="var(--text)"
+                                    stroke-width="3" stroke-linecap="round" transform="rotate(0, 130, 140)" />
+                                <!-- Center dot -->
+                                <circle cx="130" cy="140" r="6" fill="var(--text)" />
+                            </svg>
+                            <div class="gauge-labels">
+                                <span class="gauge-label low">Low</span>
+                                <span class="gauge-label normal">Normal</span>
+                                <span class="gauge-label high">High</span>
+                            </div>
+                            <div class="gauge-reading">
+                                <span class="gauge-value" id="glucoseValue">95</span>
+                                <span class="gauge-unit">mg/dL</span>
+                            </div>
+                            <div class="gauge-status" id="glucoseStatus">
+                                <span class="status-dot normal"></span>
+                                <span>Normal Range</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Glucose Trend Graph -->
+                    <div class="glucose-trend-card">
+                        <div class="trend-header">
+                            <div class="trend-title">
+                                <span class="material-icons-round"
+                                    style="color:var(--primary);font-size:20px">show_chart</span>
+                                <span id="trendTitleText">Glucose Trend (7 Days)</span>
+                            </div>
+                            <div class="trend-legend">
+                                <span class="legend-item"><span class="legend-dot"
+                                        style="background:#4CAF50"></span>Normal</span>
+                                <span class="legend-item"><span class="legend-dot"
+                                        style="background:#FF9800"></span>High</span>
+                                <span class="legend-item"><span class="legend-dot"
+                                        style="background:#FF6B6B"></span>Low</span>
+                            </div>
+                        </div>
+                        <div class="trend-period-tabs">
+                            <button class="trend-period-tab" onclick="switchGlucosePeriod('daily', this)">Daily</button>
+                            <button class="trend-period-tab active"
+                                onclick="switchGlucosePeriod('weekly', this)">Weekly</button>
+                            <button class="trend-period-tab"
+                                onclick="switchGlucosePeriod('monthly', this)">Monthly</button>
+                        </div>
+                        <div class="trend-chart-wrap">
+                            <!-- Zone bands -->
+                            <div class="trend-zones">
+                                <div class="zone high-zone"><span>High (&gt;140)</span></div>
+                                <div class="zone normal-zone"><span>Normal</span></div>
+                                <div class="zone low-zone"><span>Low (&lt;70)</span></div>
+                            </div>
+                            <canvas id="glucoseChart" width="380" height="180"></canvas>
+                        </div>
+                        <div class="trend-stats">
+                            <div class="trend-stat">
+                                <span class="stat-value" id="avgGlucose">98</span>
+                                <span class="stat-label">Avg mg/dL</span>
+                            </div>
+                            <div class="trend-stat">
+                                <span class="stat-value" id="minGlucose">72</span>
+                                <span class="stat-label">Min</span>
+                            </div>
+                            <div class="trend-stat">
+                                <span class="stat-value" id="maxGlucose">132</span>
+                                <span class="stat-label">Max</span>
+                            </div>
+                            <div class="trend-stat">
+                                <span class="stat-value" id="inRangePercent">86%</span>
+                                <span class="stat-label">In Range</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <button class="quick-action" onclick="navigateTo('symptomChecker')">
+                            <div class="qa-icon bg-coral"><span class="material-icons-round">search</span></div>
+                            <span>Symptom Checker</span>
+                        </button>
+                        <button class="quick-action" onclick="navigateTo('vitals')">
+                            <div class="qa-icon bg-teal"><span class="material-icons-round">monitor_heart</span></div>
+                            <span>Log Vitals</span>
+                        </button>
+                        <button class="quick-action" onclick="navigateTo('recommendations')">
+                            <div class="qa-icon bg-purple"><span class="material-icons-round">restaurant</span></div>
+                            <span>Food & Exercise</span>
+                        </button>
+                        <button class="quick-action" onclick="navigateTo('medications')">
+                            <div class="qa-icon bg-amber"><span class="material-icons-round">medication</span></div>
+                            <span>Medications</span>
+                        </button>
+                        <button class="quick-action" onclick="navigateTo('dataBank')">
+                            <div class="qa-icon bg-indigo"><span class="material-icons-round">menu_book</span></div>
+                            <span>Data Bank</span>
+                        </button>
+                        <button class="quick-action" onclick="navigateTo('mood')">
+                            <div class="qa-icon bg-pink"><span class="material-icons-round">mood</span></div>
+                            <span>Log Mood</span>
+                        </button>
+                        <button class="quick-action" onclick="triggerSOS()">
+                            <div class="qa-icon bg-red"><span class="material-icons-round">sos</span></div>
+                            <span>Emergency</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Today's Summary -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Today's Summary</h3>
+                        <span class="section-date" id="todayDate"></span>
+                    </div>
+                    <div class="summary-cards">
+                        <div class="summary-card" onclick="navigateTo('water')">
+                            <div class="summary-icon bg-blue-light">
+                                <span class="material-icons-round">water_drop</span>
+                            </div>
+                            <div class="summary-info">
+                                <span class="summary-value"><span id="waterCount">0</span>/8</span>
+                                <span class="summary-label">Glasses</span>
+                            </div>
+                            <div class="summary-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill bg-blue" id="waterProgress" style="width:0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="summary-card" onclick="navigateTo('sleep')">
+                            <div class="summary-icon bg-purple-light">
+                                <span class="material-icons-round">bedtime</span>
+                            </div>
+                            <div class="summary-info">
+                                <span class="summary-value"><span id="sleepHours">--</span>h</span>
+                                <span class="summary-label">Sleep</span>
+                            </div>
+                            <div class="summary-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill bg-purple" id="sleepProgress" style="width:0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="summary-card" onclick="navigateTo('steps')">
+                            <div class="summary-icon bg-teal-light">
+                                <span class="material-icons-round">directions_walk</span>
+                            </div>
+                            <div class="summary-info">
+                                <span class="summary-value"><span id="stepCount">0</span></span>
+                                <span class="summary-label">Steps</span>
+                            </div>
+                            <div class="summary-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill bg-teal" id="stepsProgress" style="width:0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="summary-card" onclick="navigateTo('calories')">
+                            <div class="summary-icon bg-coral-light">
+                                <span class="material-icons-round">local_fire_department</span>
+                            </div>
+                            <div class="summary-info">
+                                <span class="summary-value"><span id="calorieCount">0</span></span>
+                                <span class="summary-label">Calories</span>
+                            </div>
+                            <div class="summary-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill bg-coral" id="caloriesProgress" style="width:0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Reminders -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Upcoming Reminders</h3>
+                        <button class="see-all" onclick="navigateTo('medications')">See All</button>
+                    </div>
+                    <div class="reminders-list" id="remindersList">
+                        <div class="reminder-card">
+                            <div class="reminder-time">
+                                <span class="material-icons-round">schedule</span>
+                                <span>08:00 AM</span>
+                            </div>
+                            <div class="reminder-info">
+                                <h4>Morning Medication</h4>
+                                <p>Metformin 500mg — 1 tablet</p>
+                            </div>
+                            <button class="reminder-check" onclick="markDone(this)">
+                                <span class="material-icons-round">check_circle_outline</span>
+                            </button>
+                        </div>
+                        <div class="reminder-card">
+                            <div class="reminder-time">
+                                <span class="material-icons-round">schedule</span>
+                                <span>10:00 AM</span>
+                            </div>
+                            <div class="reminder-info">
+                                <h4>Doctor Appointment</h4>
+                                <p>Dr. Wanjiku — General Checkup</p>
+                            </div>
+                            <span class="reminder-badge">Today</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Health Tip -->
+                <div class="section">
+                    <div class="tip-card" id="dailyTip">
+                        <div class="tip-header">
+                            <span class="material-icons-round">tips_and_updates</span>
+                            <span>Daily Health Tip</span>
+                        </div>
+                        <p id="tipText">Drinking warm water with lemon in the morning boosts metabolism and aids
+                            digestion. Try it for 30 days!</p>
+                        <button class="tip-share" onclick="shareTip()">
+                            <span class="material-icons-round">share</span> Share
+                        </button>
+                    </div>
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== SYMPTOM CHECKER ===== -->
+        <div id="symptomCheckerScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Symptom Checker</h2>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="symptom-search">
+                        <div class="input-wrapper">
+                            <span class="material-icons-round">search</span>
+                            <input type="text" id="symptomSearch" placeholder="Search symptoms..."
+                                oninput="filterSymptoms(this.value)">
+                        </div>
+                    </div>
+
+                    <p class="section-subtitle">Select all symptoms you're experiencing:</p>
+
+                    <div class="body-area-tabs">
+                        <button class="area-tab active" onclick="filterBodyArea('all', this)">All</button>
+                        <button class="area-tab" onclick="filterBodyArea('head', this)">Head</button>
+                        <button class="area-tab" onclick="filterBodyArea('chest', this)">Chest</button>
+                        <button class="area-tab" onclick="filterBodyArea('stomach', this)">Stomach</button>
+                        <button class="area-tab" onclick="filterBodyArea('general', this)">General</button>
+                        <button class="area-tab" onclick="filterBodyArea('skin', this)">Skin</button>
+                    </div>
+
+                    <div class="symptoms-grid" id="symptomsGrid">
+                        <!-- Symptoms filled by JS -->
+                    </div>
+
+                    <div class="selected-symptoms" id="selectedSymptoms">
+                        <h4>Selected Symptoms: <span id="symptomCount">0</span></h4>
+                        <div id="selectedChips"></div>
+                    </div>
+
+                    <div class="severity-section hidden" id="severitySection">
+                        <h4>How severe are your symptoms?</h4>
+                        <div class="severity-scale">
+                            <button class="severity-btn" data-level="1" onclick="setSeverity(1, this)">
+                                <span>😊</span><small>Mild</small>
+                            </button>
+                            <button class="severity-btn" data-level="2" onclick="setSeverity(2, this)">
+                                <span>😐</span><small>Moderate</small>
+                            </button>
+                            <button class="severity-btn" data-level="3" onclick="setSeverity(3, this)">
+                                <span>😟</span><small>Severe</small>
+                            </button>
+                            <button class="severity-btn" data-level="4" onclick="setSeverity(4, this)">
+                                <span>😰</span><small>Very Severe</small>
+                            </button>
+                        </div>
+                        <div class="form-group">
+                            <label>How long have you had these symptoms?</label>
+                            <select id="symptomDuration" class="select-input">
+                                <option value="">Select duration</option>
+                                <option value="today">Just today</option>
+                                <option value="days">A few days</option>
+                                <option value="week">About a week</option>
+                                <option value="weeks">2+ weeks</option>
+                                <option value="month">A month or more</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary btn-full" id="analyzeBtn" onclick="analyzeSymptoms()" disabled>
+                        <span class="material-icons-round">analytics</span>
+                        Analyze Symptoms
+                    </button>
+                </div>
+
+                <!-- Results -->
+                <div class="section hidden" id="symptomResults">
+                    <div class="result-card">
+                        <div class="result-header">
+                            <span class="material-icons-round">medical_information</span>
+                            <h3>Possible Conditions</h3>
+                        </div>
+                        <div id="conditionsList"></div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-header">
+                            <span class="material-icons-round">lightbulb</span>
+                            <h3>Recommended Actions</h3>
+                        </div>
+                        <div id="actionsList"></div>
+                    </div>
+                    <div class="disclaimer-card">
+                        <span class="material-icons-round">info</span>
+                        <p>This is not a medical diagnosis. Please consult a healthcare professional for proper
+                            evaluation and treatment.</p>
+                    </div>
+                    <button class="btn-secondary btn-full" onclick="getRecommendationsForCondition()">
+                        <span class="material-icons-round">restaurant</span>
+                        Get Food & Exercise Recommendations
+                    </button>
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== VITALS TRACKING ===== -->
+        <div id="vitalsScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Health Vitals</h2>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="vitals-grid">
+                        <!-- Blood Pressure -->
+                        <div class="vital-card" onclick="openVitalModal('bp')">
+                            <div class="vital-icon bg-red-light">
+                                <span class="material-icons-round">bloodtype</span>
+                            </div>
+                            <div class="vital-info">
+                                <span class="vital-label">Blood Pressure</span>
+                                <span class="vital-value" id="bpValue">-- / --</span>
+                                <span class="vital-unit">mmHg</span>
+                            </div>
+                            <span class="vital-status" id="bpStatus">—</span>
+                        </div>
+                        <!-- Heart Rate -->
+                        <div class="vital-card" onclick="openVitalModal('hr')">
+                            <div class="vital-icon bg-pink-light">
+                                <span class="material-icons-round">favorite</span>
+                            </div>
+                            <div class="vital-info">
+                                <span class="vital-label">Heart Rate</span>
+                                <span class="vital-value" id="hrValue">--</span>
+                                <span class="vital-unit">bpm</span>
+                            </div>
+                            <span class="vital-status" id="hrStatus">—</span>
+                        </div>
+                        <!-- Blood Sugar -->
+                        <div class="vital-card" onclick="openVitalModal('sugar')">
+                            <div class="vital-icon bg-amber-light">
+                                <span class="material-icons-round">water_drop</span>
+                            </div>
+                            <div class="vital-info">
+                                <span class="vital-label">Blood Sugar</span>
+                                <span class="vital-value" id="sugarValue">--</span>
+                                <span class="vital-unit">mg/dL</span>
+                            </div>
+                            <span class="vital-status" id="sugarStatus">—</span>
+                        </div>
+                        <!-- Temperature -->
+                        <div class="vital-card" onclick="openVitalModal('temp')">
+                            <div class="vital-icon bg-coral-light">
+                                <span class="material-icons-round">thermostat</span>
+                            </div>
+                            <div class="vital-info">
+                                <span class="vital-label">Temperature</span>
+                                <span class="vital-value" id="tempValue">--</span>
+                                <span class="vital-unit">°C</span>
+                            </div>
+                            <span class="vital-status" id="tempStatus">—</span>
+                        </div>
+                        <!-- Oxygen -->
+                        <div class="vital-card" onclick="openVitalModal('oxygen')">
+                            <div class="vital-icon bg-blue-light">
+                                <span class="material-icons-round">air</span>
+                            </div>
+                            <div class="vital-info">
+                                <span class="vital-label">Oxygen Level</span>
+                                <span class="vital-value" id="oxygenValue">--</span>
+                                <span class="vital-unit">% SpO2</span>
+                            </div>
+                            <span class="vital-status" id="oxygenStatus">—</span>
+                        </div>
+                        <!-- BMI -->
+                        <div class="vital-card" onclick="openVitalModal('bmi')">
+                            <div class="vital-icon bg-teal-light">
+                                <span class="material-icons-round">monitor_weight</span>
+                            </div>
+                            <div class="vital-info">
+                                <span class="vital-label">BMI</span>
+                                <span class="vital-value" id="bmiValue">--</span>
+                                <span class="vital-unit">kg/m²</span>
+                            </div>
+                            <span class="vital-status" id="bmiStatus">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vitals History -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Recent History</h3>
+                    </div>
+                    <div class="vitals-history" id="vitalsHistory">
+                        <div class="empty-state">
+                            <span class="material-icons-round">timeline</span>
+                            <p>No vitals logged yet. Tap a vital above to start tracking.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== FOOD & EXERCISE RECOMMENDATIONS ===== -->
+        <div id="recommendationsScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <div>
+                    <h2>Recommendations</h2>
+                    <p class="page-header-sub">Personalized health plans</p>
+                </div>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <!-- Condition Selector -->
+                <div class="section">
+                    <div class="rec-condition-select">
+                        <h3>Select a Health Condition</h3>
+                        <p>Get personalized food and exercise plans</p>
+                        <div class="condition-selector" id="recConditionSelect">
+                            <button class="condition-pill active" onclick="selectCondition('diabetes', this)">
+                                <span class="material-icons-round">bloodtype</span> Diabetes
+                            </button>
+                            <button class="condition-pill" onclick="selectCondition('hypertension', this)">
+                                <span class="material-icons-round">speed</span> Hypertension
+                            </button>
+                            <button class="condition-pill" onclick="selectCondition('obesity', this)">
+                                <span class="material-icons-round">monitor_weight</span> Obesity
+                            </button>
+                            <button class="condition-pill" onclick="selectCondition('anemia', this)">
+                                <span class="material-icons-round">water_drop</span> Anemia
+                            </button>
+                            <button class="condition-pill" onclick="selectCondition('heart_disease', this)">
+                                <span class="material-icons-round">favorite</span> Heart Disease
+                            </button>
+                            <button class="condition-pill" onclick="selectCondition('anxiety', this)">
+                                <span class="material-icons-round">psychology</span> Anxiety
+                            </button>
+                            <button class="condition-pill" onclick="selectCondition('arthritis', this)">
+                                <span class="material-icons-round">accessibility</span> Arthritis
+                            </button>
+                            <button class="condition-pill" onclick="selectCondition('asthma', this)">
+                                <span class="material-icons-round">air</span> Asthma
+                            </button>
+                            <button class="condition-pill" onclick="selectCondition('general', this)">
+                                <span class="material-icons-round">health_and_safety</span> General Wellness
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Food Recommendations -->
+                <div class="section" id="foodSection">
+                    <div class="section-header-enhanced">
+                        <div class="section-icon-wrap food">
+                            <span class="material-icons-round">restaurant_menu</span>
+                        </div>
+                        <div>
+                            <h3>Recommended Foods</h3>
+                            <p>Based on your selected condition</p>
+                        </div>
+                    </div>
+                    <div class="rec-tabs">
+                        <button class="rec-tab active" onclick="switchRecTab('eat', this)">Foods to Eat</button>
+                        <button class="rec-tab" onclick="switchRecTab('avoid', this)">Foods to Avoid</button>
+                    </div>
+                    <div class="food-list" id="foodList">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Meal Plan -->
+                <div class="section">
+                    <div class="section-header-enhanced">
+                        <div class="section-icon-wrap meal">
+                            <span class="material-icons-round">menu_book</span>
+                        </div>
+                        <div>
+                            <h3>Sample Meal Plan</h3>
+                            <p>Balanced daily nutrition guide</p>
+                        </div>
+                    </div>
+                    <div class="meal-plan" id="mealPlan">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Exercise Recommendations -->
+                <div class="section" id="exerciseSection">
+                    <div class="section-header-enhanced">
+                        <div class="section-icon-wrap exercise">
+                            <span class="material-icons-round">fitness_center</span>
+                        </div>
+                        <div>
+                            <h3>Recommended Exercises</h3>
+                            <p>Activities tailored for you</p>
+                        </div>
+                    </div>
+                    <div class="exercise-list" id="exerciseList">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Weekly Exercise Plan -->
+                <div class="section">
+                    <div class="section-header-enhanced">
+                        <div class="section-icon-wrap weekly">
+                            <span class="material-icons-round">calendar_month</span>
+                        </div>
+                        <div>
+                            <h3>Weekly Exercise Plan</h3>
+                            <p>Your 7-day workout schedule</p>
+                        </div>
+                    </div>
+                    <div class="weekly-plan" id="weeklyPlan">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Important Notes -->
+                <div class="section">
+                    <div class="disclaimer-card">
+                        <span class="material-icons-round">info</span>
+                        <p>These recommendations are general guidelines. Always consult your doctor before making
+                            significant changes to your diet or exercise routine.</p>
+                    </div>
+                </div>
+
+                <!-- ===== MY FOOD DIARY & DIET SCORE ===== -->
+                <div class="section">
+                    <div class="section-header-enhanced">
+                        <div class="section-icon-wrap diary">
+                            <span class="material-icons-round">edit_note</span>
+                        </div>
+                        <div style="flex:1">
+                            <h3>My Food Diary</h3>
+                            <p>Track what you eat today</p>
+                        </div>
+                        <span class="section-date" id="diaryDate"></span>
+                    </div>
+
+                    <!-- Diet Health Score -->
+                    <div class="diet-score-card">
+                        <div class="diet-score-ring-wrap">
+                            <svg class="diet-score-svg" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" class="diet-ring-bg" />
+                                <circle cx="60" cy="60" r="50" class="diet-ring-fill" id="dietScoreFill" />
+                            </svg>
+                            <div class="diet-score-value">
+                                <span id="dietScoreNum">--</span>
+                                <small>/100</small>
+                            </div>
+                        </div>
+                        <div class="diet-score-info">
+                            <h4>Diet Health Score</h4>
+                            <p id="dietScoreMsg">Add foods you've eaten today to get your score</p>
+                            <div class="diet-score-tags">
+                                <span class="diet-tag approved" id="dietApprovedCount">0 Approved</span>
+                                <span class="diet-tag not-approved" id="dietNotApprovedCount">0 Not Approved</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add Food Input -->
+                    <div class="food-diary-input">
+                        <div class="input-wrapper">
+                            <span class="material-icons-round">restaurant</span>
+                            <input type="text" id="foodDiaryInput" placeholder="What did you eat? e.g. Rice, Spinach..."
+                                onkeydown="if(event.key==='Enter') addFoodDiaryItem()">
+                        </div>
+                        <button class="btn-primary diary-add-btn" onclick="addFoodDiaryItem()">
+                            <span class="material-icons-round">add</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Food Suggestions -->
+                    <div class="food-diary-suggestions" id="foodDiarySuggestions">
+                        <!-- Filled by JS based on selected condition -->
+                    </div>
+
+                    <!-- Logged Foods -->
+                    <div class="food-diary-list" id="foodDiaryList">
+                        <div class="diary-empty" id="diaryEmpty">
+                            <span class="material-icons-round">no_meals</span>
+                            <p>No foods logged yet today.<br>Start adding what you've eaten!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== MOOD TRACKER ===== -->
+        <div id="moodScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Mood Tracker</h2>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="mood-question">
+                        <h3>How are you feeling today?</h3>
+                        <p>Select the emoji that best describes your mood</p>
+                    </div>
+                    <div class="mood-emojis">
+                        <button class="mood-emoji" onclick="selectMood('great', this)" data-mood="great">
+                            <span>😄</span>
+                            <small>Great</small>
+                        </button>
+                        <button class="mood-emoji" onclick="selectMood('good', this)" data-mood="good">
+                            <span>🙂</span>
+                            <small>Good</small>
+                        </button>
+                        <button class="mood-emoji" onclick="selectMood('okay', this)" data-mood="okay">
+                            <span>😐</span>
+                            <small>Okay</small>
+                        </button>
+                        <button class="mood-emoji" onclick="selectMood('low', this)" data-mood="low">
+                            <span>😔</span>
+                            <small>Low</small>
+                        </button>
+                        <button class="mood-emoji" onclick="selectMood('bad', this)" data-mood="bad">
+                            <span>😢</span>
+                            <small>Bad</small>
+                        </button>
+                    </div>
+
+                    <div class="mood-factors hidden" id="moodFactors">
+                        <h4>What's affecting your mood?</h4>
+                        <div class="factor-chips">
+                            <label class="chip"><input type="checkbox" value="work"><span>Work</span></label>
+                            <label class="chip"><input type="checkbox" value="sleep"><span>Sleep</span></label>
+                            <label class="chip"><input type="checkbox" value="exercise"><span>Exercise</span></label>
+                            <label class="chip"><input type="checkbox" value="social"><span>Social</span></label>
+                            <label class="chip"><input type="checkbox" value="health"><span>Health</span></label>
+                            <label class="chip"><input type="checkbox" value="food"><span>Food</span></label>
+                            <label class="chip"><input type="checkbox" value="weather"><span>Weather</span></label>
+                            <label class="chip"><input type="checkbox" value="family"><span>Family</span></label>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes (optional)</label>
+                            <textarea id="moodNotes" placeholder="Write about how you're feeling..."
+                                rows="3"></textarea>
+                        </div>
+                        <button class="btn-primary btn-full" onclick="saveMood()">
+                            <span class="material-icons-round">save</span> Save Mood Entry
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mood History -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Mood History</h3>
+                    </div>
+                    <div class="mood-history" id="moodHistory">
+                        <div class="mood-week">
+                            <div class="mood-day"><small>Mon</small><span>😄</span></div>
+                            <div class="mood-day"><small>Tue</small><span>🙂</span></div>
+                            <div class="mood-day"><small>Wed</small><span>😐</span></div>
+                            <div class="mood-day"><small>Thu</small><span>🙂</span></div>
+                            <div class="mood-day"><small>Fri</small><span>😄</span></div>
+                            <div class="mood-day"><small>Sat</small><span>😔</span></div>
+                            <div class="mood-day today"><small>Sun</small><span>❓</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mood Insights -->
+                <div class="section">
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <span class="material-icons-round">psychology</span>
+                            <h3>Mood Insights</h3>
+                        </div>
+                        <div class="insight-stats">
+                            <div class="insight-stat">
+                                <span class="insight-number">70%</span>
+                                <span class="insight-label">Positive Days</span>
+                            </div>
+                            <div class="insight-stat">
+                                <span class="insight-number">Sleep</span>
+                                <span class="insight-label">Top Factor</span>
+                            </div>
+                            <div class="insight-stat">
+                                <span class="insight-number">5</span>
+                                <span class="insight-label">Day Streak</span>
+                            </div>
+                        </div>
+                        <p class="insight-text">Your mood tends to be better on days when you get 7+ hours of sleep. Try
+                            maintaining a consistent bedtime routine.</p>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== MEDICATIONS ===== -->
+        <div id="medicationsScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Medications</h2>
+                <button class="icon-btn" onclick="openAddMedication()">
+                    <span class="material-icons-round">add</span>
+                </button>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="med-tabs">
+                        <button class="med-tab active" onclick="switchMedTab('active', this)">Active</button>
+                        <button class="med-tab" onclick="switchMedTab('history', this)">History</button>
+                    </div>
+                    <div class="medications-list" id="medicationsList">
+                        <div class="med-card">
+                            <div class="med-icon bg-teal">
+                                <span class="material-icons-round">medication</span>
+                            </div>
+                            <div class="med-info">
+                                <h4>Metformin</h4>
+                                <p>500mg — 1 tablet</p>
+                                <div class="med-schedule">
+                                    <span class="material-icons-round">schedule</span>
+                                    <span>8:00 AM, 8:00 PM</span>
+                                </div>
+                            </div>
+                            <div class="med-actions">
+                                <span class="med-status-pill active">Active</span>
+                            </div>
+                        </div>
+                        <div class="med-card">
+                            <div class="med-icon bg-coral">
+                                <span class="material-icons-round">medication</span>
+                            </div>
+                            <div class="med-info">
+                                <h4>Lisinopril</h4>
+                                <p>10mg — 1 tablet</p>
+                                <div class="med-schedule">
+                                    <span class="material-icons-round">schedule</span>
+                                    <span>9:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="med-actions">
+                                <span class="med-status-pill active">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Adherence -->
+                <div class="section">
+                    <div class="adherence-card">
+                        <h3>Medication Adherence</h3>
+                        <div class="adherence-ring">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="42" class="adherence-bg" />
+                                <circle cx="50" cy="50" r="42" class="adherence-fill" style="stroke-dashoffset: 52" />
+                            </svg>
+                            <span class="adherence-value">80%</span>
+                        </div>
+                        <p>You've taken 12 out of 15 doses this week</p>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== WATER TRACKER ===== -->
+        <div id="waterScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Water Intake</h2>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="water-visual">
+                        <div class="water-bottle">
+                            <div class="water-level" id="waterLevel" style="height:0%"></div>
+                            <div class="water-reading"><span id="waterDisplay">0</span> / 8 glasses</div>
+                        </div>
+                    </div>
+                    <div class="water-controls">
+                        <button class="water-btn minus" onclick="adjustWater(-1)">
+                            <span class="material-icons-round">remove</span>
+                        </button>
+                        <div class="water-glass-icon">
+                            <span class="material-icons-round">local_drink</span>
+                            <span>250ml</span>
+                        </div>
+                        <button class="water-btn plus" onclick="adjustWater(1)">
+                            <span class="material-icons-round">add</span>
+                        </button>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== SLEEP TRACKER ===== -->
+        <div id="sleepScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Sleep Tracker</h2>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="sleep-visual">
+                        <div class="sleep-moon">
+                            <span class="material-icons-round">bedtime</span>
+                        </div>
+                        <h3 id="sleepDisplay">-- hours</h3>
+                        <p>Last night's sleep</p>
+                    </div>
+                    <div class="sleep-input-group">
+                        <div class="form-group">
+                            <label>Bedtime</label>
+                            <input type="time" id="bedtime" class="time-input" value="22:00">
+                        </div>
+                        <div class="form-group">
+                            <label>Wake Time</label>
+                            <input type="time" id="wakeTime" class="time-input" value="06:00">
+                        </div>
+                    </div>
+                    <div class="sleep-quality">
+                        <h4>Sleep Quality</h4>
+                        <div class="quality-options">
+                            <button class="quality-btn" onclick="setSleepQuality('poor', this)">😫 Poor</button>
+                            <button class="quality-btn" onclick="setSleepQuality('fair', this)">😐 Fair</button>
+                            <button class="quality-btn" onclick="setSleepQuality('good', this)">🙂 Good</button>
+                            <button class="quality-btn" onclick="setSleepQuality('great', this)">😴 Great</button>
+                        </div>
+                    </div>
+                    <button class="btn-primary btn-full" onclick="saveSleep()">
+                        <span class="material-icons-round">save</span> Log Sleep
+                    </button>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== HEALTH JOURNAL ===== -->
+        <div id="journalScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Health Journal</h2>
+                <button class="icon-btn" onclick="newJournalEntry()">
+                    <span class="material-icons-round">add</span>
+                </button>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="journal-entry-form hidden" id="journalForm">
+                        <div class="form-group">
+                            <label>How's your health today?</label>
+                            <textarea id="journalText"
+                                placeholder="Write about your health, symptoms, feelings, meals, activities..."
+                                rows="5"></textarea>
+                        </div>
+                        <div class="journal-tags">
+                            <label class="chip"><input type="checkbox" value="symptoms"><span>Symptoms</span></label>
+                            <label class="chip"><input type="checkbox" value="diet"><span>Diet</span></label>
+                            <label class="chip"><input type="checkbox" value="exercise"><span>Exercise</span></label>
+                            <label class="chip"><input type="checkbox" value="mental"><span>Mental Health</span></label>
+                            <label class="chip"><input type="checkbox" value="progress"><span>Progress</span></label>
+                        </div>
+                        <button class="btn-primary btn-full" onclick="saveJournal()">
+                            <span class="material-icons-round">save</span> Save Entry
+                        </button>
+                    </div>
+
+                    <div class="journal-list" id="journalList">
+                        <div class="journal-card">
+                            <div class="journal-date">
+                                <span class="j-day">22</span>
+                                <span class="j-month">Feb</span>
+                            </div>
+                            <div class="journal-content">
+                                <div class="j-tags">
+                                    <span class="j-tag">Diet</span>
+                                    <span class="j-tag">Exercise</span>
+                                </div>
+                                <p>Had a good day. Ate balanced meals and went for a 30-minute walk. Blood sugar levels
+                                    were stable.</p>
+                            </div>
+                        </div>
+                        <div class="journal-card">
+                            <div class="journal-date">
+                                <span class="j-day">21</span>
+                                <span class="j-month">Feb</span>
+                            </div>
+                            <div class="journal-content">
+                                <div class="j-tags">
+                                    <span class="j-tag">Symptoms</span>
+                                </div>
+                                <p>Woke up with a mild headache. Drank extra water and it improved by afternoon. Need to
+                                    sleep earlier.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== NOTIFICATIONS ===== -->
+        <div id="notificationsScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Notifications</h2>
+                <button class="icon-btn" onclick="clearNotifications()">
+                    <span class="material-icons-round">done_all</span>
+                </button>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="notifications-list">
+                        <div class="notif-card unread">
+                            <div class="notif-icon bg-coral">
+                                <span class="material-icons-round">medication</span>
+                            </div>
+                            <div class="notif-content">
+                                <h4>Medication Reminder</h4>
+                                <p>Time to take Metformin 500mg</p>
+                                <span class="notif-time">5 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="notif-card unread">
+                            <div class="notif-icon bg-blue">
+                                <span class="material-icons-round">water_drop</span>
+                            </div>
+                            <div class="notif-content">
+                                <h4>Hydration Reminder</h4>
+                                <p>You've only had 2 glasses today. Drink more water!</p>
+                                <span class="notif-time">1 hour ago</span>
+                            </div>
+                        </div>
+                        <div class="notif-card unread">
+                            <div class="notif-icon bg-teal">
+                                <span class="material-icons-round">event</span>
+                            </div>
+                            <div class="notif-content">
+                                <h4>Appointment Tomorrow</h4>
+                                <p>Dr. Wanjiku — General Checkup at 10:00 AM</p>
+                                <span class="notif-time">3 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="notif-card">
+                            <div class="notif-icon bg-purple">
+                                <span class="material-icons-round">insights</span>
+                            </div>
+                            <div class="notif-content">
+                                <h4>Weekly Report Ready</h4>
+                                <p>Your health summary for last week is available.</p>
+                                <span class="notif-time">Yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== PROFILE ===== -->
+        <div id="profileScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Profile</h2>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="profile-card">
+                        <div class="profile-avatar">
+                            <span class="material-icons-round">person</span>
+                        </div>
+                        <h3 id="profileName">User</h3>
+                        <p id="profileDetails">Age • Gender</p>
+                        <div class="profile-stats">
+                            <div class="p-stat">
+                                <span class="p-stat-value" id="pHeight">--</span>
+                                <span class="p-stat-label">Height</span>
+                            </div>
+                            <div class="p-stat">
+                                <span class="p-stat-value" id="pWeight">--</span>
+                                <span class="p-stat-label">Weight</span>
+                            </div>
+                            <div class="p-stat">
+                                <span class="p-stat-value" id="pBMI">--</span>
+                                <span class="p-stat-label">BMI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="settings-list">
+                        <div class="settings-item" onclick="navigateTo('vitals')">
+                            <span class="material-icons-round">monitor_heart</span>
+                            <span>Health Vitals</span>
+                            <span class="material-icons-round">chevron_right</span>
+                        </div>
+                        <div class="settings-item" onclick="navigateTo('journal')">
+                            <span class="material-icons-round">book</span>
+                            <span>Health Journal</span>
+                            <span class="material-icons-round">chevron_right</span>
+                        </div>
+                        <div class="settings-item" onclick="navigateTo('medications')">
+                            <span class="material-icons-round">medication</span>
+                            <span>Medications</span>
+                            <span class="material-icons-round">chevron_right</span>
+                        </div>
+                        <div class="settings-item">
+                            <span class="material-icons-round">notifications</span>
+                            <span>Notification Settings</span>
+                            <span class="material-icons-round">chevron_right</span>
+                        </div>
+                        <div class="settings-item">
+                            <span class="material-icons-round">dark_mode</span>
+                            <span>Dark Mode</span>
+                            <label class="toggle">
+                                <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="settings-item">
+                            <span class="material-icons-round">translate</span>
+                            <span>Language</span>
+                            <span class="settings-value">English</span>
+                        </div>
+                        <div class="settings-item">
+                            <span class="material-icons-round">share</span>
+                            <span>Share App</span>
+                            <span class="material-icons-round">chevron_right</span>
+                        </div>
+                        <div class="settings-item">
+                            <span class="material-icons-round">info</span>
+                            <span>About Tiba360</span>
+                            <span class="material-icons-round">chevron_right</span>
+                        </div>
+                        <div class="settings-item" onclick="patientLogout()">
+                            <span class="material-icons-round" style="color:#F44336">logout</span>
+                            <span style="color:#F44336">Logout</span>
+                            <span class="material-icons-round">chevron_right</span>
+                        </div>
+                        <div class="settings-item danger" onclick="resetApp()">
+                            <span class="material-icons-round">delete_forever</span>
+                            <span>Reset App</span>
+                            <span class="material-icons-round">chevron_right</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== STEPS TRACKER ===== -->
+        <div id="stepsScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <div>
+                    <h2>Step Counter</h2>
+                    <p class="page-header-sub">Track your daily movement</p>
+                </div>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="steps-visual">
+                        <div class="steps-circle">
+                            <svg viewBox="0 0 160 160">
+                                <circle cx="80" cy="80" r="70" class="steps-bg" />
+                                <circle cx="80" cy="80" r="70" class="steps-fill" id="stepsFillCircle" />
+                            </svg>
+                            <div class="steps-info">
+                                <span class="material-icons-round">directions_walk</span>
+                                <span class="steps-number" id="stepsDisplay">0</span>
+                                <span class="steps-goal">/ 10,000</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="steps-controls">
+                        <button class="btn-secondary" onclick="addSteps(500)">+500</button>
+                        <button class="btn-secondary" onclick="addSteps(1000)">+1000</button>
+                        <button class="btn-secondary" onclick="addSteps(2000)">+2000</button>
+                    </div>
+                    <div class="steps-stats">
+                        <div class="step-stat">
+                            <span class="material-icons-round">local_fire_department</span>
+                            <div>
+                                <span id="stepsCalories">0</span>
+                                <small>Calories Burned</small>
+                            </div>
+                        </div>
+                        <div class="step-stat">
+                            <span class="material-icons-round">straighten</span>
+                            <div>
+                                <span id="stepsDistance">0.0</span>
+                                <small>km Distance</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== HEALTH DATA BANK ===== -->
+        <div id="dataBankScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Health Data Bank</h2>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <!-- Search -->
+                <div class="section">
+                    <div class="db-search">
+                        <div class="input-wrapper">
+                            <span class="material-icons-round">search</span>
+                            <input type="text" id="dataBankSearch" placeholder="Search health topics..."
+                                oninput="filterDataBank(this.value)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Condition Tabs -->
+                <div class="section">
+                    <div class="db-condition-tabs" id="dbConditionTabs">
+                        <button class="db-tab active" onclick="switchDataBankCondition('diabetes', this)">
+                            <span class="material-icons-round">bloodtype</span> Diabetes
+                        </button>
+                        <button class="db-tab" onclick="switchDataBankCondition('hypertension', this)">
+                            <span class="material-icons-round">speed</span> Hypertension
+                        </button>
+                        <button class="db-tab" onclick="switchDataBankCondition('heart_disease', this)">
+                            <span class="material-icons-round">favorite</span> Heart Disease
+                        </button>
+                        <button class="db-tab" onclick="switchDataBankCondition('asthma', this)">
+                            <span class="material-icons-round">air</span> Asthma
+                        </button>
+                        <button class="db-tab" onclick="switchDataBankCondition('obesity', this)">
+                            <span class="material-icons-round">monitor_weight</span> Obesity
+                        </button>
+                        <button class="db-tab" onclick="switchDataBankCondition('anemia', this)">
+                            <span class="material-icons-round">water_drop</span> Anemia
+                        </button>
+                        <button class="db-tab" onclick="switchDataBankCondition('arthritis', this)">
+                            <span class="material-icons-round">accessibility</span> Arthritis
+                        </button>
+                        <button class="db-tab" onclick="switchDataBankCondition('anxiety', this)">
+                            <span class="material-icons-round">psychology</span> Anxiety
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Data Bank Content -->
+                <div id="dataBankContent">
+                    <!-- Filled dynamically by JS -->
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== CALORIES TRACKER ===== -->
+        <div id="caloriesScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <div>
+                    <h2>Calorie Tracker</h2>
+                    <p class="page-header-sub">Monitor your nutrition</p>
+                </div>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <div class="section">
+                    <div class="calories-visual">
+                        <div class="cal-ring">
+                            <svg viewBox="0 0 140 140">
+                                <circle cx="70" cy="70" r="60" class="cal-bg" />
+                                <circle cx="70" cy="70" r="60" class="cal-fill" id="calFillCircle" />
+                            </svg>
+                            <div class="cal-info">
+                                <span class="cal-number" id="calDisplay">0</span>
+                                <small>/ 2000 kcal</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="meal-log">
+                        <h4>Log a Meal</h4>
+                        <div class="meal-buttons">
+                            <button class="meal-btn" onclick="logMeal('Breakfast', 400)">
+                                <span>🌅</span><small>Breakfast</small><span class="meal-cal">~400</span>
+                            </button>
+                            <button class="meal-btn" onclick="logMeal('Lunch', 600)">
+                                <span>☀️</span><small>Lunch</small><span class="meal-cal">~600</span>
+                            </button>
+                            <button class="meal-btn" onclick="logMeal('Dinner', 500)">
+                                <span>🌙</span><small>Dinner</small><span class="meal-cal">~500</span>
+                            </button>
+                            <button class="meal-btn" onclick="logMeal('Snack', 200)">
+                                <span>🍎</span><small>Snack</small><span class="meal-cal">~200</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="meal-history" id="mealHistory">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== CALENDAR ===== -->
+        <div id="calendarScreen" class="page">
+            <div class="page-header">
+                <button class="back-btn" onclick="goBack()">
+                    <span class="material-icons-round">arrow_back</span>
+                </button>
+                <h2>Health Calendar</h2>
+                <div style="width:40px"></div>
+            </div>
+            <div class="page-scroll">
+                <!-- Month Navigator -->
+                <div class="section">
+                    <div class="cal-month-nav">
+                        <button class="cal-nav-btn" onclick="changeCalMonth(-1)">
+                            <span class="material-icons-round">chevron_left</span>
+                        </button>
+                        <h3 id="calMonthTitle">February 2026</h3>
+                        <button class="cal-nav-btn" onclick="changeCalMonth(1)">
+                            <span class="material-icons-round">chevron_right</span>
+                        </button>
+                    </div>
+
+                    <!-- Day headers -->
+                    <div class="cal-day-headers">
+                        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                    </div>
+
+                    <!-- Calendar grid -->
+                    <div class="cal-grid" id="calGrid">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="cal-legend">
+                        <span class="cal-legend-item"><span class="cal-legend-dot"
+                                style="background:#4CAF50"></span>Normal</span>
+                        <span class="cal-legend-item"><span class="cal-legend-dot"
+                                style="background:#FF9800"></span>High</span>
+                        <span class="cal-legend-item"><span class="cal-legend-dot"
+                                style="background:#FF6B6B"></span>Low</span>
+                        <span class="cal-legend-item"><span class="cal-legend-dot"
+                                style="background:var(--border)"></span>No data</span>
+                    </div>
+                </div>
+
+                <!-- Selected Day Detail -->
+                <div class="section" id="calDayDetail" style="display:none">
+                    <div class="cal-detail-card">
+                        <div class="cal-detail-header">
+                            <span class="material-icons-round" style="color:var(--primary)">event</span>
+                            <h4 id="calDetailDate">Feb 25, 2026</h4>
+                        </div>
+                        <div class="cal-detail-stats">
+                            <div class="cal-detail-stat">
+                                <span class="cal-detail-value" id="calDetailAvg">--</span>
+                                <span class="cal-detail-label">Avg mg/dL</span>
+                            </div>
+                            <div class="cal-detail-stat">
+                                <span class="cal-detail-value" id="calDetailMin">--</span>
+                                <span class="cal-detail-label">Min</span>
+                            </div>
+                            <div class="cal-detail-stat">
+                                <span class="cal-detail-value" id="calDetailMax">--</span>
+                                <span class="cal-detail-label">Max</span>
+                            </div>
+                            <div class="cal-detail-stat">
+                                <span class="cal-detail-value" id="calDetailStatus">--</span>
+                                <span class="cal-detail-label">Status</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Upcoming Appointments</h3>
+                        <button class="icon-btn" onclick="openAddAppointment()">
+                            <span class="material-icons-round">add</span>
+                        </button>
+                    </div>
+                    <div class="appointments-list" id="appointmentsList">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== MESSAGES SCREEN ===== -->
+        <div id="messagesScreen" class="page">
+            <div class="page-scroll">
+                <!-- Conversation List View -->
+                <div id="msgListView">
+                    <div class="msg-page-header">
+                        <div>
+                            <h2>Messages</h2>
+                            <p class="msg-page-subtitle">Your health conversations</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="msg-compose-btn" onclick="showNewChatModal()">
+                                <span class="material-icons-round">edit_square</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Banner -->
+                    <div class="msg-emergency-banner" onclick="sendEmergencyMsg()">
+                        <span class="material-icons-round">emergency</span>
+                        <div class="msg-emergency-text">
+                            <strong>Emergency SOS</strong>
+                            <small>Alert your doctor immediately</small>
+                        </div>
+                        <span class="material-icons-round">chevron_right</span>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="msg-quick-actions">
+                        <button class="msg-action-chip" onclick="msgBookAppointment()">
+                            <span class="material-icons-round">calendar_month</span>
+                            Book Appointment
+                        </button>
+                        <button class="msg-action-chip" onclick="navigateTo('calendar')">
+                            <span class="material-icons-round">event_note</span>
+                            View Calendar
+                        </button>
+                    </div>
+
+                    <!-- Search -->
+                    <div class="msg-search">
+                        <span class="material-icons-round">search</span>
+                        <input type="text" id="msgSearchInput" placeholder="Search conversations..."
+                            oninput="filterConversations(this.value)">
+                    </div>
+
+                    <!-- Conversation List -->
+                    <div class="msg-conversations" id="msgConversations">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Chat View (hidden by default) -->
+                <div id="msgChatView" class="hidden">
+                    <div class="msg-chat-header">
+                        <button class="btn-icon" onclick="closeChatView()">
+                            <span class="material-icons-round">arrow_back</span>
+                        </button>
+                        <div class="msg-chat-avatar" id="chatAvatar">DR</div>
+                        <div class="msg-chat-info">
+                            <h4 id="chatContactName">Dr. Smith</h4>
+                            <small id="chatContactStatus">Online</small>
+                        </div>
+                        <div class="msg-chat-actions">
+                            <button class="btn-icon" onclick="sendEmergencyInChat()">
+                                <span class="material-icons-round emergency-icon">emergency</span>
+                            </button>
+                            <button class="btn-icon" onclick="chatBookAppointment()">
+                                <span class="material-icons-round">calendar_month</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="msg-chat-body" id="msgChatBody">
+                        <!-- Messages filled by JS -->
+                    </div>
+
+                    <!-- Attachment Preview -->
+                    <div class="msg-attachment-preview hidden" id="msgAttachPreview">
+                        <div class="attachment-file">
+                            <span class="material-icons-round">description</span>
+                            <span id="attachFileName">file.pdf</span>
+                            <button class="btn-icon" onclick="removeAttachment()">
+                                <span class="material-icons-round">close</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="msg-chat-input">
+                        <button class="btn-icon" onclick="triggerFileAttach()">
+                            <span class="material-icons-round">attach_file</span>
+                        </button>
+                        <input type="file" id="msgFileInput" class="hidden"
+                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt" onchange="handleFileAttach(event)">
+                        <div class="msg-input-wrapper">
+                            <input type="text" id="msgTextInput" placeholder="Type a message..."
+                                onkeydown="if(event.key==='Enter') sendMessage()">
+                        </div>
+                        <button class="msg-send-btn" onclick="sendMessage()">
+                            <span class="material-icons-round">send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ANALYSIS SCREEN ===== -->
+        <div id="analysisScreen" class="page">
+            <div class="page-scroll">
+                <div class="page-header">
+                    <h2>Analysis</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" onclick="refreshAnalysis()">
+                            <span class="material-icons-round">refresh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Period Selector -->
+                <div class="analysis-period" id="analysisPeriod">
+                    <button class="period-btn active" onclick="switchAnalysisPeriod('week', this)">This Week</button>
+                    <button class="period-btn" onclick="switchAnalysisPeriod('month', this)">This Month</button>
+                    <button class="period-btn" onclick="switchAnalysisPeriod('all', this)">All Time</button>
+                </div>
+
+                <!-- Overall Health Score -->
+                <div class="analysis-health-card">
+                    <div class="analysis-score-ring">
+                        <svg viewBox="0 0 140 140">
+                            <circle cx="70" cy="70" r="60" class="analysis-ring-bg" />
+                            <circle cx="70" cy="70" r="60" class="analysis-ring-fill" id="analysisRingFill" />
+                        </svg>
+                        <div class="analysis-score-center">
+                            <span class="analysis-score-num" id="analysisScoreNum">--</span>
+                            <small>Health Score</small>
+                        </div>
+                    </div>
+                    <div class="analysis-score-details">
+                        <p id="analysisScoreMsg">Loading your health data...</p>
+                        <div class="analysis-score-breakdown">
+                            <div class="breakdown-item"><span class="material-icons-round"
+                                    style="color:#4CAF50">favorite</span><span id="aBreakVitals">Vitals: --</span></div>
+                            <div class="breakdown-item"><span class="material-icons-round"
+                                    style="color:#2196F3">directions_walk</span><span id="aBreakActivity">Activity:
+                                    --</span></div>
+                            <div class="breakdown-item"><span class="material-icons-round"
+                                    style="color:#9C27B0">nights_stay</span><span id="aBreakSleep">Sleep: --</span>
+                            </div>
+                            <div class="breakdown-item"><span class="material-icons-round"
+                                    style="color:#FF9800">mood</span><span id="aBreakMood">Mood: --</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#FF6F00">auto_awesome</span>
+                        <h3>AI Health Insights</h3>
+                    </div>
+                    <div class="analysis-insights" id="analysisInsights">
+                        <div class="insight-item">
+                            <span class="material-icons-round">hourglass_empty</span>
+                            <p>Not enough data yet. Log your vitals, mood, and activities to get personalized insights.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Glucose Analysis -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#E91E63">bloodtype</span>
+                        <h3>Glucose Analysis</h3>
+                    </div>
+                    <div class="analysis-stat-row">
+                        <div class="analysis-stat-box">
+                            <small>Average</small>
+                            <span id="aGlucoseAvg">--</span>
+                            <small class="unit">mg/dL</small>
+                        </div>
+                        <div class="analysis-stat-box">
+                            <small>Lowest</small>
+                            <span id="aGlucoseMin">--</span>
+                            <small class="unit">mg/dL</small>
+                        </div>
+                        <div class="analysis-stat-box">
+                            <small>Highest</small>
+                            <span id="aGlucoseMax">--</span>
+                            <small class="unit">mg/dL</small>
+                        </div>
+                    </div>
+                    <div class="analysis-range-bar">
+                        <div class="range-label">Time in Range</div>
+                        <div class="range-track">
+                            <div class="range-seg low" id="aRangeLow" style="width:0%"></div>
+                            <div class="range-seg normal" id="aRangeNormal" style="width:0%"></div>
+                            <div class="range-seg high" id="aRangeHigh" style="width:0%"></div>
+                        </div>
+                        <div class="range-labels">
+                            <span class="low-label"><span class="dot"></span>Low <b id="aRangeLowPct">0%</b></span>
+                            <span class="normal-label"><span class="dot"></span>Normal <b
+                                    id="aRangeNormalPct">0%</b></span>
+                            <span class="high-label"><span class="dot"></span>High <b id="aRangeHighPct">0%</b></span>
+                        </div>
+                    </div>
+                    <canvas id="analysisGlucoseChart" width="380" height="160"></canvas>
+                </div>
+
+                <!-- Vitals Summary -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#4CAF50">monitor_heart</span>
+                        <h3>Vitals Summary</h3>
+                    </div>
+                    <div class="analysis-vitals-grid" id="analysisVitalsGrid">
+                        <div class="av-card">
+                            <div class="av-icon" style="background:rgba(233,30,99,0.1);color:#E91E63"><span
+                                    class="material-icons-round">favorite</span></div>
+                            <div class="av-info"><small>Heart Rate</small><span id="aVitalHR">-- bpm</span></div>
+                            <span class="av-trend" id="aVitalHRTrend">--</span>
+                        </div>
+                        <div class="av-card">
+                            <div class="av-icon" style="background:rgba(156,39,176,0.1);color:#9C27B0"><span
+                                    class="material-icons-round">speed</span></div>
+                            <div class="av-info"><small>Blood Pressure</small><span id="aVitalBP">--/-- mmHg</span>
+                            </div>
+                            <span class="av-trend" id="aVitalBPTrend">--</span>
+                        </div>
+                        <div class="av-card">
+                            <div class="av-icon" style="background:rgba(33,150,243,0.1);color:#2196F3"><span
+                                    class="material-icons-round">thermostat</span></div>
+                            <div class="av-info"><small>Temperature</small><span id="aVitalTemp">-- °C</span></div>
+                            <span class="av-trend" id="aVitalTempTrend">--</span>
+                        </div>
+                        <div class="av-card">
+                            <div class="av-icon" style="background:rgba(255,152,0,0.1);color:#FF9800"><span
+                                    class="material-icons-round">air</span></div>
+                            <div class="av-info"><small>SpO2</small><span id="aVitalSpO2">-- %</span></div>
+                            <span class="av-trend" id="aVitalSpO2Trend">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity & Hydration -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#2196F3">fitness_center</span>
+                        <h3>Activity & Hydration</h3>
+                    </div>
+                    <div class="analysis-activity-grid">
+                        <div class="aa-ring-card">
+                            <svg viewBox="0 0 80 80" class="aa-ring-svg">
+                                <circle cx="40" cy="40" r="34" class="aa-ring-bg" />
+                                <circle cx="40" cy="40" r="34" class="aa-ring-fill steps-ring" id="aStepsRing" />
+                            </svg>
+                            <div class="aa-ring-label">
+                                <span class="material-icons-round">directions_walk</span>
+                                <b id="aStepsVal">0</b>
+                                <small>Steps</small>
+                            </div>
+                        </div>
+                        <div class="aa-ring-card">
+                            <svg viewBox="0 0 80 80" class="aa-ring-svg">
+                                <circle cx="40" cy="40" r="34" class="aa-ring-bg" />
+                                <circle cx="40" cy="40" r="34" class="aa-ring-fill water-ring" id="aWaterRing" />
+                            </svg>
+                            <div class="aa-ring-label">
+                                <span class="material-icons-round">water_drop</span>
+                                <b id="aWaterVal">0</b>
+                                <small>Glasses</small>
+                            </div>
+                        </div>
+                        <div class="aa-ring-card">
+                            <svg viewBox="0 0 80 80" class="aa-ring-svg">
+                                <circle cx="40" cy="40" r="34" class="aa-ring-bg" />
+                                <circle cx="40" cy="40" r="34" class="aa-ring-fill cal-ring" id="aCalRing" />
+                            </svg>
+                            <div class="aa-ring-label">
+                                <span class="material-icons-round">local_fire_department</span>
+                                <b id="aCalVal">0</b>
+                                <small>kcal</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analysis-activity-bars" id="analysisActivityBars">
+                        <!-- Filled by JS: 7-day bar chart -->
+                    </div>
+                </div>
+
+                <!-- Mood Patterns -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#FF9800">mood</span>
+                        <h3>Mood Patterns</h3>
+                    </div>
+                    <div class="analysis-mood-dist" id="analysisMoodDist">
+                        <!-- Filled by JS: emoji distribution -->
+                    </div>
+                    <div class="analysis-mood-streak">
+                        <span class="material-icons-round">emoji_events</span>
+                        <span id="aMoodStreak">Log your mood daily to build a streak!</span>
+                    </div>
+                </div>
+
+                <!-- Sleep Analysis -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#9C27B0">bedtime</span>
+                        <h3>Sleep Analysis</h3>
+                    </div>
+                    <div class="analysis-sleep-summary">
+                        <div class="sleep-stat">
+                            <span class="material-icons-round">schedule</span>
+                            <div>
+                                <b id="aSleepAvg">-- hrs</b>
+                                <small>Avg Duration</small>
+                            </div>
+                        </div>
+                        <div class="sleep-stat">
+                            <span class="material-icons-round">hotel</span>
+                            <div>
+                                <b id="aSleepQuality">--</b>
+                                <small>Avg Quality</small>
+                            </div>
+                        </div>
+                        <div class="sleep-stat">
+                            <span class="material-icons-round">nightlight</span>
+                            <div>
+                                <b id="aSleepBest">--</b>
+                                <small>Best Night</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analysis-sleep-bars" id="analysisSleepBars">
+                        <!-- Filled by JS: 7-night bar chart -->
+                    </div>
+                </div>
+
+                <!-- Diet Score Trend -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#8BC34A">restaurant</span>
+                        <h3>Diet Analysis</h3>
+                    </div>
+                    <div class="analysis-stat-row">
+                        <div class="analysis-stat-box">
+                            <small>Today's Score</small>
+                            <span id="aDietToday">--</span>
+                            <small class="unit">/100</small>
+                        </div>
+                        <div class="analysis-stat-box">
+                            <small>Approved</small>
+                            <span id="aDietApproved" style="color:#4CAF50">0</span>
+                            <small class="unit">foods</small>
+                        </div>
+                        <div class="analysis-stat-box">
+                            <small>Not Approved</small>
+                            <span id="aDietNotApproved" style="color:#F44336">0</span>
+                            <small class="unit">foods</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Access -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#607D8B">widgets</span>
+                        <h3>Quick Access</h3>
+                    </div>
+                    <div class="analysis-quick-grid">
+                        <button class="aq-btn" onclick="navigateTo('vitals')"><span
+                                class="material-icons-round">monitor_heart</span>Log Vitals</button>
+                        <button class="aq-btn" onclick="navigateTo('calendar')"><span
+                                class="material-icons-round">calendar_month</span>Calendar</button>
+                        <button class="aq-btn" onclick="navigateTo('mood')"><span
+                                class="material-icons-round">mood</span>Log Mood</button>
+                        <button class="aq-btn" onclick="navigateTo('sleep')"><span
+                                class="material-icons-round">bedtime</span>Log Sleep</button>
+                    </div>
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- ===== BOTTOM NAVIGATION ===== -->
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" onclick="switchTab('home', this)">
+                <span class="material-icons-round">home</span>
+                <small>Home</small>
+            </button>
+            <button class="nav-item" onclick="switchTab('analysis', this)">
+                <span class="material-icons-round">analytics</span>
+                <small>Analysis</small>
+            </button>
+            <button class="nav-item" onclick="switchTab('messages', this)">
+                <span class="material-icons-round">chat</span>
+                <small>Messages</small>
+            </button>
+            <button class="nav-item" onclick="switchTab('recommendations', this)">
+                <span class="material-icons-round">restaurant</span>
+                <small>Wellness</small>
+            </button>
+            <button class="nav-item" onclick="switchTab('profile', this)">
+                <span class="material-icons-round">person</span>
+                <small>Profile</small>
+            </button>
+        </nav>
+
+        <!-- ===== MODALS ===== -->
+        <!-- Vital Input Modal -->
+        <div class="modal-overlay hidden" id="vitalModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="vitalModalTitle">Log Vital</h3>
+                    <button class="modal-close" onclick="closeModal('vitalModal')">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="vitalModalBody">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeModal('vitalModal')">Cancel</button>
+                    <button class="btn-primary" onclick="saveVital()">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Medication Modal -->
+        <div class="modal-overlay hidden" id="medModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Add Medication</h3>
+                    <button class="modal-close" onclick="closeModal('medModal')">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Medication Name</label>
+                        <input type="text" id="medName" placeholder="e.g. Paracetamol" class="modal-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Dosage</label>
+                        <input type="text" id="medDosage" placeholder="e.g. 500mg" class="modal-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Frequency</label>
+                        <select id="medFrequency" class="select-input">
+                            <option value="once">Once daily</option>
+                            <option value="twice">Twice daily</option>
+                            <option value="thrice">Three times daily</option>
+                            <option value="asneeded">As needed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" id="medTime" class="time-input" value="08:00">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeModal('medModal')">Cancel</button>
+                    <button class="btn-primary" onclick="saveMedication()">Add Medication</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOS Modal -->
+        <div class="modal-overlay hidden" id="sosModal">
+            <div class="modal sos-modal">
+                <div class="sos-header">
+                    <div class="sos-pulse">
+                        <span class="material-icons-round">emergency</span>
+                    </div>
+                    <h2>Emergency SOS</h2>
+                </div>
+                <div class="sos-actions">
+                    <a href="tel:911" class="sos-btn emergency">
+                        <span class="material-icons-round">call</span>
+                        <span>Call Emergency (911)</span>
+                    </a>
+                    <a href="tel:" id="sosEmergencyContact" class="sos-btn contact">
+                        <span class="material-icons-round">contact_phone</span>
+                        <span>Call Emergency Contact</span>
+                    </a>
+                    <button class="sos-btn location" onclick="shareLocation()">
+                        <span class="material-icons-round">location_on</span>
+                        <span>Share My Location</span>
+                    </button>
+                </div>
+                <button class="btn-secondary btn-full" onclick="closeModal('sosModal')"
+                    style="margin-top:16px">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Add Appointment Modal -->
+        <div class="modal-overlay hidden" id="apptModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Add Appointment</h3>
+                    <button class="modal-close" onclick="closeModal('apptModal')">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Appointment Title</label>
+                        <input type="text" id="apptTitle" placeholder="e.g. Dr. Wanjiku — Checkup" class="modal-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Location / Details</label>
+                        <input type="text" id="apptDesc" placeholder="e.g. Nairobi Medical Centre, Room 204"
+                            class="modal-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="apptDate" class="modal-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" id="apptTime" class="time-input" value="09:00">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" onclick="closeModal('apptModal')">Cancel</button>
+                    <button class="btn-primary" onclick="saveAppointment()">Add Appointment</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast hidden" id="toast">
+            <span class="material-icons-round" id="toastIcon">check_circle</span>
+            <span id="toastMessage">Saved successfully!</span>
+        </div>
+
+    </div>
+
+    <!-- ==================== DOCTOR APP SHELL ==================== -->
+    <div id="doctorShell" class="app-shell hidden">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-left"><span id="docStatusTime"></span></div>
+            <div class="status-right">
+                <span class="material-icons-round" style="font-size:14px">signal_cellular_alt</span>
+                <span class="material-icons-round" style="font-size:14px">wifi</span>
+                <span class="material-icons-round" style="font-size:14px">battery_full</span>
+            </div>
+        </div>
+
+        <!-- Doctor Home / Dashboard -->
+        <div id="docHomeScreen" class="page active">
+            <div class="page-scroll">
+                <div class="home-header">
+                    <div class="home-header-top">
+                        <div>
+                            <p class="greeting" id="docGreeting">Good Morning,</p>
+                            <h2 class="user-name">Dr. <span id="docDisplayName">Doctor</span> 👩‍⚕️</h2>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn-icon" onclick="navigateDoc('docNotifications')"><span
+                                    class="material-icons-round">notifications</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="doc-stats-grid">
+                    <div class="doc-stat-card">
+                        <span class="material-icons-round" style="color:#4CAF50">groups</span>
+                        <div><b id="docPatientCount">12</b><small>Patients</small></div>
+                    </div>
+                    <div class="doc-stat-card">
+                        <span class="material-icons-round" style="color:#2196F3">event</span>
+                        <div><b id="docApptToday">4</b><small>Today's Appts</small></div>
+                    </div>
+                    <div class="doc-stat-card">
+                        <span class="material-icons-round" style="color:#FF9800">chat</span>
+                        <div><b id="docUnreadMsg">3</b><small>Messages</small></div>
+                    </div>
+                    <div class="doc-stat-card">
+                        <span class="material-icons-round" style="color:#F44336">warning</span>
+                        <div><b id="docAlerts">1</b><small>Alerts</small></div>
+                    </div>
+                </div>
+
+                <!-- Alerts -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#F44336">notification_important</span>
+                        <h3>Patient Alerts</h3>
+                    </div>
+                    <div class="doc-alerts-list" id="docAlertsList">
+                        <div class="doc-alert-item critical">
+                            <span class="material-icons-round">emergency</span>
+                            <div>
+                                <h4>Jane Akinyi — Critical Glucose</h4>
+                                <p>Blood glucose 245 mg/dL at 8:30 AM</p>
+                            </div>
+                            <small>32m ago</small>
+                        </div>
+                        <div class="doc-alert-item warning">
+                            <span class="material-icons-round">warning</span>
+                            <div>
+                                <h4>Peter Mwangi — Missed Medication</h4>
+                                <p>Metformin 500mg not taken for 2 days</p>
+                            </div>
+                            <small>1h ago</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Appointments -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#2196F3">event_note</span>
+                        <h3>Today's Schedule</h3>
+                    </div>
+                    <div class="doc-schedule-list" id="docScheduleList">
+                        <div class="doc-sched-item">
+                            <div class="doc-sched-time">9:00 AM</div>
+                            <div class="doc-sched-info">
+                                <h4>Jane Akinyi</h4>
+                                <p>Diabetes Follow-up · In-person</p>
+                            </div>
+                            <span class="doc-sched-badge upcoming">Upcoming</span>
+                        </div>
+                        <div class="doc-sched-item">
+                            <div class="doc-sched-time">10:30 AM</div>
+                            <div class="doc-sched-info">
+                                <h4>Peter Mwangi</h4>
+                                <p>Hypertension Review · Teleconsult</p>
+                            </div>
+                            <span class="doc-sched-badge upcoming">Upcoming</span>
+                        </div>
+                        <div class="doc-sched-item">
+                            <div class="doc-sched-time">2:00 PM</div>
+                            <div class="doc-sched-info">
+                                <h4>Sarah Wafula</h4>
+                                <p>New Patient · In-person</p>
+                            </div>
+                            <span class="doc-sched-badge upcoming">Upcoming</span>
+                        </div>
+                        <div class="doc-sched-item">
+                            <div class="doc-sched-time">4:00 PM</div>
+                            <div class="doc-sched-info">
+                                <h4>David Ochieng</h4>
+                                <p>Asthma Check · Teleconsult</p>
+                            </div>
+                            <span class="doc-sched-badge upcoming">Upcoming</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- Doctor Patients Screen -->
+        <div id="docPatientsScreen" class="page">
+            <div class="page-scroll">
+                <div class="page-header">
+                    <h2>My Patients</h2>
+                    <div class="header-actions">
+                        <button class="btn-icon" onclick="showAddPatientModal()"><span
+                                class="material-icons-round">person_add</span></button>
+                    </div>
+                </div>
+
+                <div class="msg-search" style="margin:0 16px 14px">
+                    <span class="material-icons-round">search</span>
+                    <input type="text" placeholder="Search patients..." oninput="filterDocPatients(this.value)">
+                </div>
+
+                <div class="doc-patients-list" id="docPatientsList">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor Patient Detail -->
+        <div id="docPatientDetailScreen" class="page">
+            <div class="page-scroll">
+                <div class="page-header">
+                    <button class="btn-icon" onclick="docGoBack()"><span
+                            class="material-icons-round">arrow_back</span></button>
+                    <h2 id="docPatientDetailName">Patient</h2>
+                </div>
+
+                <div class="doc-patient-profile">
+                    <div class="doc-p-avatar" id="docPDetailAvatar">JA</div>
+                    <div class="doc-p-info">
+                        <h3 id="docPDetailFullName">Jane Akinyi</h3>
+                        <p id="docPDetailMeta">32 yrs · Female · Diabetes</p>
+                    </div>
+                </div>
+
+                <div class="doc-patient-actions">
+                    <button class="doc-pa-btn" onclick="docMessagePatient()"><span
+                            class="material-icons-round">chat</span>Message</button>
+                    <button class="doc-pa-btn" onclick="docCallPatient()"><span
+                            class="material-icons-round">call</span>Call</button>
+                    <button class="doc-pa-btn" onclick="docSchedulePatient()"><span
+                            class="material-icons-round">event</span>Schedule</button>
+                </div>
+
+                <!-- Patient Vitals Overview -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#E91E63">favorite</span>
+                        <h3>Latest Vitals</h3>
+                    </div>
+                    <div class="doc-vitals-grid" id="docPDetailVitals">
+                        <div class="doc-vital-card"><small>Glucose</small><b>142 mg/dL</b><span class="high">High</span>
+                        </div>
+                        <div class="doc-vital-card"><small>Heart Rate</small><b>78 bpm</b><span
+                                class="normal">Normal</span></div>
+                        <div class="doc-vital-card"><small>Blood Pressure</small><b>138/88</b><span
+                                class="high">Elevated</span></div>
+                        <div class="doc-vital-card"><small>SpO2</small><b>97%</b><span class="normal">Normal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#607D8B">description</span>
+                        <h3>Doctor Notes</h3>
+                    </div>
+                    <textarea class="doc-notes-input" id="docPatientNotes"
+                        placeholder="Add clinical notes..."></textarea>
+                    <button class="btn-primary btn-full" style="margin-top:10px" onclick="saveDocNotes()">Save
+                        Notes</button>
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- Doctor Messages (reuses chat engine) -->
+        <div id="docMessagesScreen" class="page">
+            <div class="page-scroll">
+                <div id="docMsgListView">
+                    <div class="page-header">
+                        <h2>Messages</h2>
+                    </div>
+                    <div class="msg-search" style="margin:0 16px 14px">
+                        <span class="material-icons-round">search</span>
+                        <input type="text" placeholder="Search patients..." oninput="filterDocMsgList(this.value)">
+                    </div>
+                    <div class="msg-conversations" id="docMsgConversations">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+                <div id="docMsgChatView" class="hidden">
+                    <div class="msg-chat-header">
+                        <button class="btn-icon" onclick="closeDocChat()"><span
+                                class="material-icons-round">arrow_back</span></button>
+                        <div class="msg-chat-avatar" id="docChatAvatar">JA</div>
+                        <div class="msg-chat-info">
+                            <h4 id="docChatName">Patient</h4><small id="docChatStatus">Online</small>
+                        </div>
+                    </div>
+                    <div class="msg-chat-body" id="docChatBody"></div>
+                    <div class="msg-chat-input">
+                        <button class="btn-icon" onclick="document.getElementById('docFileInput').click()"><span
+                                class="material-icons-round">attach_file</span></button>
+                        <input type="file" id="docFileInput" class="hidden" accept=".pdf,.doc,.docx,.jpg,.png"
+                            onchange="handleDocFileAttach(event)">
+                        <div class="msg-input-wrapper">
+                            <input type="text" id="docMsgInput" placeholder="Type a message..."
+                                onkeydown="if(event.key==='Enter') sendDocMessage()">
+                        </div>
+                        <button class="msg-send-btn" onclick="sendDocMessage()"><span
+                                class="material-icons-round">send</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctor Profile -->
+        <div id="docProfileScreen" class="page">
+            <div class="page-scroll">
+                <div class="page-header">
+                    <h2>Profile</h2>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar"><span class="material-icons-round">medical_services</span></div>
+                    <h3 id="docProfileName">Doctor</h3>
+                    <p id="docProfileSpecialty">General Physician</p>
+                </div>
+                <div class="section-card">
+                    <div class="section-header"><span class="material-icons-round" style="color:#607D8B">info</span>
+                        <h3>Professional Info</h3>
+                    </div>
+                    <div class="profile-stat-row">
+                        <div class="profile-stat"><small>Specialty</small><span id="docProfSpecialty">General</span>
+                        </div>
+                        <div class="profile-stat"><small>License</small><span id="docProfLicense">--</span></div>
+                        <div class="profile-stat"><small>Years</small><span id="docProfYears">--</span></div>
+                    </div>
+                </div>
+                <div class="section-card">
+                    <div class="section-header"><span class="material-icons-round" style="color:#607D8B">settings</span>
+                        <h3>Settings</h3>
+                    </div>
+                    <div class="settings-list">
+                        <button class="settings-item" onclick="toggleDarkMode()">
+                            <span class="material-icons-round">dark_mode</span><span>Dark Mode</span>
+                            <span class="toggle-switch" id="docDarkToggle"></span>
+                        </button>
+                        <button class="settings-item" onclick="docLogout()">
+                            <span class="material-icons-round" style="color:#F44336">logout</span><span
+                                style="color:#F44336">Logout</span>
+                            <span class="material-icons-round">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- Doctor Bottom Nav -->
+        <nav class="bottom-nav" id="docBottomNav">
+            <button class="nav-item active" onclick="switchDocTab('docHome', this)"><span
+                    class="material-icons-round">dashboard</span><small>Dashboard</small></button>
+            <button class="nav-item" onclick="switchDocTab('docPatients', this)"><span
+                    class="material-icons-round">groups</span><small>Patients</small></button>
+            <button class="nav-item" onclick="switchDocTab('docMessages', this)"><span
+                    class="material-icons-round">chat</span><small>Messages</small></button>
+            <button class="nav-item" onclick="switchDocTab('docProfile', this)"><span
+                    class="material-icons-round">person</span><small>Profile</small></button>
+        </nav>
+
+        <div class="toast hidden" id="docToast">
+            <span class="material-icons-round" id="docToastIcon">check_circle</span>
+            <span id="docToastMessage">Saved!</span>
+        </div>
+    </div>
+
+    <!-- ==================== CAREGIVER APP SHELL ==================== -->
+    <div id="caregiverShell" class="app-shell hidden">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-left"><span id="cgStatusTime"></span></div>
+            <div class="status-right">
+                <span class="material-icons-round" style="font-size:14px">signal_cellular_alt</span>
+                <span class="material-icons-round" style="font-size:14px">wifi</span>
+                <span class="material-icons-round" style="font-size:14px">battery_full</span>
+            </div>
+        </div>
+
+        <!-- Caregiver Home / Dashboard -->
+        <div id="cgHomeScreen" class="page active">
+            <div class="page-scroll">
+                <div class="home-header">
+                    <div class="home-header-top">
+                        <div>
+                            <p class="greeting" id="cgGreeting">Good Morning,</p>
+                            <h2 class="user-name"><span id="cgDisplayName">Caregiver</span> 💜</h2>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn-icon" onclick="navigateCg('cgNotifications')"><span
+                                    class="material-icons-round">notifications</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Patient Being Monitored -->
+                <div class="cg-patient-card">
+                    <div class="cg-patient-header">
+                        <div class="cg-p-avatar">PA</div>
+                        <div>
+                            <h3 id="cgPatientName">Your Loved One</h3>
+                            <p id="cgPatientCondition">Patient's health overview</p>
+                        </div>
+                        <span class="cg-status-dot online"></span>
+                    </div>
+                    <div class="cg-vital-summary">
+                        <div class="cg-vital-pill"><span class="material-icons-round">bloodtype</span><span
+                                id="cgVitalGlucose">-- mg/dL</span></div>
+                        <div class="cg-vital-pill"><span class="material-icons-round">favorite</span><span
+                                id="cgVitalHR">-- bpm</span></div>
+                        <div class="cg-vital-pill"><span class="material-icons-round">speed</span><span
+                                id="cgVitalBP">--/--</span></div>
+                    </div>
+                </div>
+
+                <!-- Alert Banner -->
+                <div class="cg-alert-banner" id="cgAlertBanner">
+                    <span class="material-icons-round">notification_important</span>
+                    <div>
+                        <strong>Glucose Alert</strong>
+                        <p>Blood glucose reading is above normal range</p>
+                    </div>
+                </div>
+
+                <!-- Today's Tasks -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#FF9800">checklist</span>
+                        <h3>Today's Care Tasks</h3>
+                    </div>
+                    <div class="cg-tasks-list" id="cgTasksList">
+                        <div class="cg-task-item">
+                            <button class="cg-task-check" onclick="toggleCgTask(this)"><span
+                                    class="material-icons-round">radio_button_unchecked</span></button>
+                            <div>
+                                <h4>Morning Medication</h4>
+                                <p>Metformin 500mg — 8:00 AM</p>
+                            </div>
+                        </div>
+                        <div class="cg-task-item">
+                            <button class="cg-task-check" onclick="toggleCgTask(this)"><span
+                                    class="material-icons-round">radio_button_unchecked</span></button>
+                            <div>
+                                <h4>Check Blood Glucose</h4>
+                                <p>Before breakfast reading</p>
+                            </div>
+                        </div>
+                        <div class="cg-task-item">
+                            <button class="cg-task-check" onclick="toggleCgTask(this)"><span
+                                    class="material-icons-round">radio_button_unchecked</span></button>
+                            <div>
+                                <h4>Afternoon Medication</h4>
+                                <p>Metformin 500mg — 2:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="cg-task-item">
+                            <button class="cg-task-check" onclick="toggleCgTask(this)"><span
+                                    class="material-icons-round">radio_button_unchecked</span></button>
+                            <div>
+                                <h4>Evening Walk</h4>
+                                <p>30 min moderate walk</p>
+                            </div>
+                        </div>
+                        <div class="cg-task-item">
+                            <button class="cg-task-check" onclick="toggleCgTask(this)"><span
+                                    class="material-icons-round">radio_button_unchecked</span></button>
+                            <div>
+                                <h4>Night Medication</h4>
+                                <p>Insulin injection — 9:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#607D8B">widgets</span>
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="cg-actions-grid">
+                        <button class="cg-action-btn" onclick="cgLogVital()"><span
+                                class="material-icons-round">monitor_heart</span>Log Vitals</button>
+                        <button class="cg-action-btn" onclick="cgEmergency()"><span
+                                class="material-icons-round">emergency</span>Emergency</button>
+                        <button class="cg-action-btn"
+                            onclick="switchCgTab('cgMessages', document.querySelectorAll('#cgBottomNav .nav-item')[2])"><span
+                                class="material-icons-round">chat</span>Message Dr.</button>
+                        <button class="cg-action-btn"
+                            onclick="switchCgTab('cgCalendar', document.querySelectorAll('#cgBottomNav .nav-item')[1])"><span
+                                class="material-icons-round">event</span>Appointments</button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity Log -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#9C27B0">history</span>
+                        <h3>Recent Activity</h3>
+                    </div>
+                    <div class="cg-activity-log" id="cgActivityLog">
+                        <div class="cg-log-item"><span class="material-icons-round"
+                                style="color:#4CAF50">check_circle</span>
+                            <div>
+                                <p>Metformin taken</p><small>Today 8:15 AM</small>
+                            </div>
+                        </div>
+                        <div class="cg-log-item"><span class="material-icons-round"
+                                style="color:#2196F3">bloodtype</span>
+                            <div>
+                                <p>Glucose: 132 mg/dL</p><small>Today 7:45 AM</small>
+                            </div>
+                        </div>
+                        <div class="cg-log-item"><span class="material-icons-round"
+                                style="color:#FF9800">restaurant</span>
+                            <div>
+                                <p>Breakfast logged</p><small>Today 8:30 AM</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- Caregiver Calendar/Appointments -->
+        <div id="cgCalendarScreen" class="page">
+            <div class="page-scroll">
+                <div class="page-header">
+                    <h2>Appointments</h2>
+                </div>
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#2196F3">event</span>
+                        <h3>Upcoming Appointments</h3>
+                    </div>
+                    <div class="cg-appt-list" id="cgApptList">
+                        <div class="cg-appt-item">
+                            <div class="cg-appt-date"><b>28</b><small>Feb</small></div>
+                            <div class="cg-appt-info">
+                                <h4>Dr. Wanjiku — Checkup</h4>
+                                <p>10:00 AM · Nairobi Medical Centre</p>
+                            </div>
+                        </div>
+                        <div class="cg-appt-item">
+                            <div class="cg-appt-date"><b>5</b><small>Mar</small></div>
+                            <div class="cg-appt-info">
+                                <h4>Lab Test — Glucose Panel</h4>
+                                <p>8:00 AM · PathCare Lab</p>
+                            </div>
+                        </div>
+                        <div class="cg-appt-item">
+                            <div class="cg-appt-date"><b>12</b><small>Mar</small></div>
+                            <div class="cg-appt-info">
+                                <h4>Dr. Ochieng — Cardiology</h4>
+                                <p>2:30 PM · Heart Centre</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medication Schedule -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="material-icons-round" style="color:#E91E63">medication</span>
+                        <h3>Medication Schedule</h3>
+                    </div>
+                    <div class="cg-med-list" id="cgMedList">
+                        <div class="cg-med-item">
+                            <div class="cg-med-icon"><span class="material-icons-round">medication</span></div>
+                            <div>
+                                <h4>Metformin 500mg</h4>
+                                <p>8:00 AM & 2:00 PM · With food</p>
+                            </div>
+                        </div>
+                        <div class="cg-med-item">
+                            <div class="cg-med-icon"><span class="material-icons-round">vaccines</span></div>
+                            <div>
+                                <h4>Insulin Glargine</h4>
+                                <p>9:00 PM · Subcutaneous</p>
+                            </div>
+                        </div>
+                        <div class="cg-med-item">
+                            <div class="cg-med-icon"><span class="material-icons-round">medication</span></div>
+                            <div>
+                                <h4>Lisinopril 10mg</h4>
+                                <p>8:00 AM · For blood pressure</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- Caregiver Messages -->
+        <div id="cgMessagesScreen" class="page">
+            <div class="page-scroll">
+                <div id="cgMsgListView">
+                    <div class="page-header">
+                        <h2>Messages</h2>
+                    </div>
+                    <div class="msg-conversations" id="cgMsgConversations">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+                <div id="cgMsgChatView" class="hidden">
+                    <div class="msg-chat-header">
+                        <button class="btn-icon" onclick="closeCgChat()"><span
+                                class="material-icons-round">arrow_back</span></button>
+                        <div class="msg-chat-avatar" id="cgChatAvatar">DR</div>
+                        <div class="msg-chat-info">
+                            <h4 id="cgChatName">Doctor</h4><small id="cgChatStatus">Online</small>
+                        </div>
+                    </div>
+                    <div class="msg-chat-body" id="cgChatBody"></div>
+                    <div class="msg-chat-input">
+                        <button class="btn-icon" onclick="document.getElementById('cgFileInput').click()"><span
+                                class="material-icons-round">attach_file</span></button>
+                        <input type="file" id="cgFileInput" class="hidden" accept=".pdf,.doc,.docx,.jpg,.png"
+                            onchange="handleCgFileAttach(event)">
+                        <div class="msg-input-wrapper">
+                            <input type="text" id="cgMsgInput" placeholder="Type a message..."
+                                onkeydown="if(event.key==='Enter') sendCgMessage()">
+                        </div>
+                        <button class="msg-send-btn" onclick="sendCgMessage()"><span
+                                class="material-icons-round">send</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Caregiver Profile -->
+        <div id="cgProfileScreen" class="page">
+            <div class="page-scroll">
+                <div class="page-header">
+                    <h2>Profile</h2>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar" style="background:linear-gradient(135deg,#9C27B0,#7B1FA2)"><span
+                            class="material-icons-round">volunteer_activism</span></div>
+                    <h3 id="cgProfileName">Caregiver</h3>
+                    <p id="cgProfileRelation">Family Caregiver</p>
+                </div>
+                <div class="section-card">
+                    <div class="section-header"><span class="material-icons-round" style="color:#9C27B0">person</span>
+                        <h3>Patient Info</h3>
+                    </div>
+                    <div class="profile-stat-row">
+                        <div class="profile-stat"><small>Patient</small><span id="cgProfPatient">--</span></div>
+                        <div class="profile-stat"><small>Condition</small><span id="cgProfCondition">--</span></div>
+                        <div class="profile-stat"><small>Since</small><span id="cgProfSince">--</span></div>
+                    </div>
+                </div>
+                <div class="section-card">
+                    <div class="section-header"><span class="material-icons-round" style="color:#607D8B">settings</span>
+                        <h3>Settings</h3>
+                    </div>
+                    <div class="settings-list">
+                        <button class="settings-item" onclick="toggleDarkMode()"><span
+                                class="material-icons-round">dark_mode</span><span>Dark Mode</span><span
+                                class="toggle-switch" id="cgDarkToggle"></span></button>
+                        <button class="settings-item" onclick="cgLogout()"><span class="material-icons-round"
+                                style="color:#F44336">logout</span><span style="color:#F44336">Logout</span><span
+                                class="material-icons-round">chevron_right</span></button>
+                    </div>
+                </div>
+                <div style="height:100px"></div>
+            </div>
+        </div>
+
+        <!-- Caregiver Bottom Nav -->
+        <nav class="bottom-nav" id="cgBottomNav">
+            <button class="nav-item active" onclick="switchCgTab('cgHome', this)"><span
+                    class="material-icons-round">home</span><small>Home</small></button>
+            <button class="nav-item" onclick="switchCgTab('cgCalendar', this)"><span
+                    class="material-icons-round">calendar_month</span><small>Schedule</small></button>
+            <button class="nav-item" onclick="switchCgTab('cgMessages', this)"><span
+                    class="material-icons-round">chat</span><small>Messages</small></button>
+            <button class="nav-item" onclick="switchCgTab('cgProfile', this)"><span
+                    class="material-icons-round">person</span><small>Profile</small></button>
+        </nav>
+
+        <div class="toast hidden" id="cgToast">
+            <span class="material-icons-round" id="cgToastIcon">check_circle</span>
+            <span id="cgToastMessage">Saved!</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
